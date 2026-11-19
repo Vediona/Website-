@@ -4,10 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VEDIONA Digitale Assistenz</title>
-<meta name="description" content="VEDIONA ist Ihre digitale Assistenz. Remote aus Lippstadt: Excel, Angebote, Marketing, fotorealistische Renderings und Büroarbeit mit Microsoft 365 und KI.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="description" content="VEDIONA ist Ihre digitale Assistenz aus Lippstadt: Excel, PowerPoint, Websites, E-Mail-Organisation, fotorealistische Renderings, Social Media, Rechnungen und KI-Automatisierung mit Microsoft 365.">
+<!--
+  ============================================================
+  VEDIONA Website – Vorlage
+  ------------------------------------------------------------
+  TEXTE ÄNDERN – zwei Wege:
+  1) Einfach: Datei im Browser öffnen und am Ende der Adresse
+     #bearbeiten anhängen (z. B. .../index.html#bearbeiten).
+     Dann in jeden Text klicken, ändern und „Speichern“ drücken.
+  2) Im Texteditor: Nach den Markierungen  ✎  suchen.
+     Nur den Text zwischen den spitzen Klammern ändern, z. B.
+     <p>Dieser Text darf geändert werden</p>
+
+  BILDER: Eigene Renderings in den Ordner „bilder“ legen und
+  rendering-1.jpg bis rendering-4.jpg nennen.
+  ============================================================
+-->
 <style>
 :root {
   --black: #020202;
@@ -24,13 +37,10 @@
   --glow: #F2D9B4;
   --todo: #F4D47C;
   --todo-ink: #2A1D05;
-  --font-display: "Jost", "Futura", "Century Gothic", "Segoe UI", sans-serif;
-  --font-body: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
-  /* Layout: black hero taken from the logo, then alternating espresso and sand bands with copper as the one accent; content left-aligned, divided by thin rules */
+  --font: "Jost", "Futura", "Century Gothic", "Segoe UI", system-ui, sans-serif;
   --wrap: 1120px;
   color-scheme: dark;
 
-  /* Section tone defaults (dark) */
   --s-bg: var(--black);
   --s-surface: var(--espresso);
   --s-cell: var(--espresso-2);
@@ -39,14 +49,8 @@
   --s-line: #3A2C23;
   --s-accent: var(--copper);
   --s-accent-ink: #120B07;
-  --s-glow: 0 0 18px rgba(242, 217, 180, .45);
 }
-.tone-espresso {
-  --s-bg: var(--espresso);
-  --s-surface: #140E0B;
-  --s-cell: var(--espresso-2);
-  --s-line: #3A2C23;
-}
+.tone-espresso { --s-bg: var(--espresso); --s-surface: #140E0B; --s-cell: var(--espresso-2); }
 .tone-sand {
   --s-bg: var(--sand);
   --s-surface: #F4ECE1;
@@ -56,359 +60,326 @@
   --s-line: #CDB99F;
   --s-accent: var(--copper-deep);
   --s-accent-ink: #FBF4EA;
-  --s-glow: none;
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--black); }
+html { scroll-behavior: smooth; background: var(--black); scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   background: var(--black);
   color: var(--cream-ink);
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 1.125rem;
+  font-family: var(--font);
+  font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
 a { color: var(--s-accent); text-underline-offset: 4px; }
-a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--s-accent);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: .01em;
-  text-wrap: balance;
-  margin: 0;
-}
-h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
-h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: .01em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--s-accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { font-weight: 300; line-height: 1.15; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.05rem; font-weight: 500; }
 p { margin: 0; }
+ul { margin: 0; }
 .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
-mark.todo {
-  background: var(--todo);
-  color: var(--todo-ink);
-  padding: 0 .3em;
-  border-radius: 3px;
-}
+mark.todo { background: var(--todo); color: var(--todo-ink); padding: 0 .3em; border-radius: 3px; }
+.eyebrow { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--s-accent); font-weight: 500; }
 
-/* Header */
+/* ---------- Header ---------- */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  position: sticky; top: 0; z-index: 20;
   background: rgba(2, 2, 2, .9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid #241B15;
 }
-.site-header .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
-}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
 .brand { display: block; transition: opacity .3s ease; }
-.brand img { height: 40px; width: auto; }
+.brand img { height: 34px; width: auto; }
 .brand.is-hidden { opacity: 0; pointer-events: none; }
-.nav { display: flex; gap: 28px; }
-.nav a { color: var(--cream-muted); text-decoration: none; font-size: 1rem; letter-spacing: .04em; }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { color: var(--cream-muted); text-decoration: none; font-size: .98rem; letter-spacing: .03em; }
 .nav a:hover { color: var(--copper); }
+.nav .nav-cta { color: var(--copper); border: 1px solid var(--copper); border-radius: 999px; padding: 5px 16px; }
+.nav .nav-cta:hover { background: var(--copper); color: #120B07; }
 
-/* Hero */
-.hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--black);
-}
-.hero canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-}
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; isolation: isolate; background: var(--black); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
 .hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(2,2,2,.92) 0%, rgba(2,2,2,.55) 60%, rgba(2,2,2,.1) 100%);
 }
-.hero-inner {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 28px;
-  padding-block: 72px 88px;
-}
-.hero-logo { width: min(820px, 100%); height: auto; }
-.hero h1 { max-width: 18em; }
-.lead { color: var(--s-muted); font-size: 1.2rem; max-width: 36em; }
-.actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hero-inner { display: grid; justify-items: center; text-align: center; gap: 22px; padding-block: 56px 64px; }
+.hero-logo { width: min(640px, 100%); height: auto; }
+.hero h1 { max-width: 17em; }
+.lead { color: var(--s-muted); font-size: 1.15rem; max-width: 34em; }
+.actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .hero .actions { justify-content: center; }
 .btn {
-  display: inline-block;
-  background: var(--s-accent);
-  color: var(--s-accent-ink);
-  font: inherit;
-  font-weight: 500;
-  letter-spacing: .02em;
-  text-decoration: none;
-  padding: 12px 26px;
-  border-radius: 999px;
-  border: 1px solid var(--s-accent);
-  cursor: pointer;
+  display: inline-block; background: var(--s-accent); color: var(--s-accent-ink);
+  font: inherit; font-weight: 500; letter-spacing: .02em; text-decoration: none;
+  padding: 10px 24px; border-radius: 999px; border: 1px solid var(--s-accent); cursor: pointer;
 }
 .btn:hover { filter: brightness(1.1); }
-.btn-quiet {
-  background: transparent;
-  color: var(--s-ink);
-  border-color: var(--s-line);
-}
+.btn-quiet { background: transparent; color: var(--s-ink); border-color: var(--s-line); }
 .btn-quiet:hover { background: var(--s-cell); filter: none; }
 
-/* Sections */
-.section {
-  padding-block: 96px;
-  background: var(--s-bg);
-  color: var(--s-ink);
-}
-.section-head { display: grid; gap: 14px; max-width: 40em; margin-bottom: 48px; }
+/* ---------- Sections ---------- */
+.section { padding-block: 72px; background: var(--s-bg); color: var(--s-ink); }
+.section-head { display: grid; gap: 10px; max-width: 40em; margin-bottom: 32px; }
 .section-head p { color: var(--s-muted); }
 
-.services {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 64px;
-}
-.service {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  gap: 6px 18px;
-  padding-block: 28px;
-  border-top: 1px solid var(--s-line);
-}
-.service svg { grid-row: span 2; color: var(--s-accent); margin-top: 3px; }
-.service p { color: var(--s-muted); max-width: 32em; }
+/* ---------- Vorteile ---------- */
+.benefits { padding-block: 36px; }
+.benefit-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.benefit-list li { display: grid; gap: 4px; padding: 6px 28px; border-left: 1px solid var(--s-line); }
+.benefit-list li:first-child { border-left: 0; padding-left: 0; }
+.benefit-list p { color: var(--s-muted); font-size: 1rem; }
 
-/* Microsoft 365 + sheet */
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 64px;
-  align-items: center;
+/* ---------- Dienstleistungen: Reiter ---------- */
+.tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--s-line);
 }
-.split-text { display: grid; gap: 18px; }
-.split-text p { color: var(--s-muted); max-width: 30em; }
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  list-style: none;
-  padding: 0;
-  margin: 8px 0 0;
+.tab {
+  font: inherit; font-size: .93rem; cursor: pointer;
+  background: transparent; color: var(--s-muted);
+  border: 1px solid var(--s-line); border-radius: 999px; padding: 6px 13px;
+  transition: background .2s, color .2s, border-color .2s;
 }
-.tools li {
-  border: 1px solid var(--s-line);
-  border-radius: 999px;
-  padding: 6px 16px;
-  font-size: 1rem;
-}
-.tools li.ai { border-color: var(--s-accent); color: var(--s-accent); }
+.tab:hover { color: var(--s-ink); border-color: var(--s-accent); }
+.tab[aria-selected="true"] { background: var(--s-accent); border-color: var(--s-accent); color: var(--s-accent-ink); font-weight: 500; }
 
-.sheet {
-  margin: 0;
-  background: var(--s-surface);
-  border: 1px solid var(--s-line);
-  border-radius: 10px;
-  overflow: hidden;
+.panel { display: grid; gap: 32px; }
+.panel[hidden] { display: none; }
+.panel-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.panel-text { display: grid; gap: 14px; }
+.panel-text p { color: var(--s-muted); max-width: 32em; }
+.checklist { list-style: none; padding: 0; display: grid; gap: 10px; }
+.checklist li { position: relative; padding-left: 28px; }
+.checklist li::before {
+  content: ""; position: absolute; left: 2px; top: .5em;
+  width: 12px; height: 7px; border-left: 2px solid var(--s-accent); border-bottom: 2px solid var(--s-accent);
+  transform: rotate(-45deg);
 }
-.sheet-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--s-line);
-  font-size: 1rem;
-}
-.cellref {
-  min-width: 3.2em;
-  padding: 1px 8px;
-  border: 1px solid var(--s-line);
-  border-radius: 4px;
-  color: var(--s-muted);
-  font-variant-numeric: tabular-nums;
-}
+.panel-side { display: grid; gap: 18px; padding: 22px 24px; border: 1px solid var(--s-line); border-radius: 12px; background: var(--s-surface); }
+.panel-side .note { font-size: .92rem; color: var(--s-muted); }
+
+.examples-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.examples-head p { color: var(--s-muted); font-size: .95rem; }
+.examples { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.examples.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.ex { margin: 0; background: var(--s-surface); border: 1px solid var(--s-line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.ex figcaption { padding: 9px 14px; font-size: .88rem; color: var(--s-muted); border-top: 1px solid var(--s-line); margin-top: auto; }
+.ex figcaption b { color: var(--s-ink); font-weight: 500; }
+
+/* Excel-Tabellen */
+.sheet-bar { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-bottom: 1px solid var(--s-line); font-size: .88rem; }
+.cellref { min-width: 2.8em; padding: 0 6px; border: 1px solid var(--s-line); border-radius: 4px; color: var(--s-muted); text-align: center; }
 .fx { color: var(--s-muted); font-style: italic; font-family: Georgia, serif; }
 .formula { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sheet-scroll { overflow-x: auto; }
-.sheet table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-.sheet th, .sheet td {
-  border-right: 1px solid var(--s-line);
-  border-bottom: 1px solid var(--s-line);
-  padding: 9px 12px;
-  text-align: left;
-  white-space: nowrap;
-}
+.sheet { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.sheet th, .sheet td { border-right: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line); padding: 6px 10px; text-align: left; white-space: nowrap; }
 .sheet th:last-child, .sheet td:last-child { border-right: 0; }
-.sheet tbody tr:last-child th, .sheet tbody tr:last-child td { border-bottom: 0; }
-.sheet thead th, .sheet th.rowh {
-  color: var(--s-muted);
-  font-weight: 400;
-  text-align: center;
-  font-size: .85rem;
-  padding-block: 4px;
-}
-.sheet th.rowh { width: 2.4em; }
-.sheet tr.head td { font-weight: 500; background: var(--s-cell); }
-.sheet tbody tr.sel td.status {
-  outline: 2px solid var(--s-accent);
-  outline-offset: -2px;
-  box-shadow: inset 0 0 14px -4px rgba(201, 129, 82, .55);
-}
-.sheet tbody tr.sel th.rowh { color: var(--s-accent); }
-.chip {
-  display: inline-block;
-  font-size: .85rem;
-  font-weight: 500;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--s-line);
-  color: var(--s-muted);
-}
-.chip[data-state="done"] { background: rgba(201, 129, 82, .18); border-color: transparent; color: var(--s-accent); }
-.chip[data-state="doing"] { border-color: var(--s-accent); color: var(--s-ink); }
-.chip[data-state="open"] { border-style: dashed; }
-.sheet figcaption {
-  padding: 8px 14px;
-  font-size: .85rem;
-  color: var(--s-muted);
-  border-top: 1px solid var(--s-line);
-}
+.sheet thead th { font-weight: 500; background: var(--s-cell); }
+.sheet .num { text-align: right; }
+.sheet tr.total td { font-weight: 500; border-top: 2px solid var(--s-accent); }
+.sheet tbody tr:last-child td { border-bottom: 0; }
+.bar-cell { width: 38%; }
+.bar { display: block; height: 10px; width: var(--w); background: linear-gradient(90deg, var(--copper-deep), var(--copper)); border-radius: 3px; }
+.up { color: #7FA36B; } .down { color: #D9785B; }
+.chip { display: inline-block; font-size: .78rem; font-weight: 500; padding: 0 9px; border-radius: 999px; border: 1px solid var(--s-line); color: var(--s-muted); }
+.chip.ok { background: rgba(127, 163, 107, .18); border-color: transparent; color: #9CC086; }
+.chip.warm { background: rgba(201, 129, 82, .2); border-color: transparent; color: var(--copper); }
+.chip.hot { background: rgba(217, 120, 91, .22); border-color: transparent; color: #E89A80; }
+.gantt td.g { padding: 0; width: 13%; }
+.gantt td.g span { display: block; height: 14px; margin: 0 -1px; background: var(--copper); opacity: .85; }
+.gantt td.g span.light { opacity: .4; }
 
-/* Steps */
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  counter-reset: step;
-}
-.steps li {
-  counter-increment: step;
-  border-left: 1px solid var(--s-line);
-  padding: 4px 24px 8px;
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
+/* PowerPoint-Folien */
+.slide { aspect-ratio: 16 / 9; container-type: inline-size; position: relative; overflow: hidden; background: #0D0907; color: var(--cream-ink); }
+.slide .s-in { position: absolute; inset: 0; padding: 7cqw 8cqw; display: flex; flex-direction: column; }
+.s-title { justify-content: center; gap: 2.5cqw; background: radial-gradient(ellipse 70% 90% at 100% 100%, rgba(201,129,82,.35), transparent 70%); }
+.s-big { font-size: 7cqw; font-weight: 300; line-height: 1.05; }
+.s-small { font-size: 2.8cqw; color: var(--cream-muted); letter-spacing: .1em; text-transform: uppercase; }
+.s-h { font-size: 4.2cqw; font-weight: 400; margin-bottom: 5cqw; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; margin-top: auto; margin-bottom: auto; }
+.kpis div { border-top: .4cqw solid var(--copper); padding-top: 2cqw; }
+.kpis b { display: block; font-size: 7cqw; font-weight: 300; color: var(--glow); line-height: 1.1; }
+.kpis span { font-size: 2.6cqw; color: var(--cream-muted); }
+.s-chart { flex: 1; display: flex; align-items: flex-end; gap: 4cqw; border-bottom: .3cqw solid #3A2C23; padding-inline: 2cqw; }
+.s-chart i { flex: 1; height: var(--h); background: linear-gradient(180deg, var(--copper), var(--copper-deep)); border-radius: .6cqw .6cqw 0 0; }
+.s-labels { display: flex; gap: 4cqw; padding: 1.4cqw 2cqw 0; font-size: 2.4cqw; color: var(--cream-muted); }
+.s-labels span { flex: 1; text-align: center; }
+
+/* Website-Mockups */
+.browser { display: flex; flex-direction: column; aspect-ratio: 4 / 3; background: #F4ECE1; }
+.browser-bar { display: flex; gap: 6px; align-items: center; padding: 7px 10px; background: #DCCBB4; }
+.browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: #B9A897; }
+.browser-bar span { margin-left: 8px; flex: 1; height: 12px; border-radius: 6px; background: #F4ECE1; font-size: 9px; line-height: 12px; color: #6A5444; padding-left: 8px; overflow: hidden; }
+.site { flex: 1; display: grid; grid-template-rows: auto 1fr auto; padding: 10px 14px; gap: 10px; color: #2B1D14; }
+.site-nav { display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
+.site-nav b { font-weight: 500; letter-spacing: .1em; }
+.site-nav span { display: flex; gap: 8px; color: #6A5444; }
+.site-hero { border-radius: 6px; display: grid; align-content: center; gap: 6px; padding: 12px 14px; color: #F3EADF; }
+.site-hero b { font-size: 15px; font-weight: 400; line-height: 1.2; }
+.site-hero em { font-style: normal; font-size: 9px; background: #C98152; color: #120B07; border-radius: 99px; padding: 2px 9px; justify-self: start; }
+.site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.site-cards i { height: 26px; border-radius: 4px; background: #DCCBB4; }
+.hero-wood { background: linear-gradient(135deg, #3B2618, #7A4A2A); }
+.hero-calm { background: linear-gradient(135deg, #2A3A38, #5C7A72); }
+.phone-wrap { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #F4ECE1; }
+.phone { width: 34%; aspect-ratio: 9 / 18; border-radius: 14px; border: 4px solid #2B1D14; background: #fff; display: grid; grid-template-rows: auto 1fr auto auto; gap: 5px; padding: 8px 6px; }
+.phone .ph-top { height: 6px; width: 40%; background: #DCCBB4; border-radius: 3px; justify-self: center; }
+.phone .ph-hero { background: linear-gradient(160deg, #1D1510, #97532C); border-radius: 5px; }
+.phone .ph-line { height: 6px; border-radius: 3px; background: #DCCBB4; }
+.phone .ph-btn { height: 12px; border-radius: 99px; background: #C98152; }
+
+/* E-Mail / Kalender */
+.mail-ui { display: grid; grid-template-columns: 36% 1fr; font-size: .85rem; min-height: 190px; }
+.mail-ui ul { list-style: none; padding: 8px 0; border-right: 1px solid var(--s-line); }
+.mail-ui li { display: flex; justify-content: space-between; padding: 4px 12px; color: var(--s-muted); }
+.mail-ui li.on { color: var(--s-ink); background: var(--s-cell); }
+.mail-ui li b { font-weight: 500; color: var(--copper); }
+.mail-list { display: grid; align-content: start; }
+.mail-list div { padding: 7px 12px; border-bottom: 1px solid var(--s-line); display: grid; gap: 1px; }
+.mail-list strong { font-weight: 500; font-size: .85rem; }
+.mail-list span { color: var(--s-muted); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tpl { padding: 14px 16px; font-size: .88rem; display: grid; gap: 8px; min-height: 190px; align-content: start; }
+.tpl .tpl-sub { color: var(--s-muted); border-bottom: 1px solid var(--s-line); padding-bottom: 6px; }
+.tpl mark { background: rgba(201, 129, 82, .25); color: var(--glow); border-radius: 3px; padding: 0 3px; }
+.cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 12px; font-size: .75rem; min-height: 190px; }
+.cal > b { font-weight: 500; text-align: center; color: var(--s-muted); padding-bottom: 4px; }
+.cal .day { display: grid; gap: 4px; align-content: start; }
+.cal .ev { border-radius: 4px; padding: 3px 5px; background: rgba(201, 129, 82, .22); color: var(--glow); line-height: 1.25; }
+.cal .ev.alt { background: rgba(127, 163, 107, .2); color: #B8D3A6; }
+
+/* Renderings */
+.gallery { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shot { margin: 0; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--s-line); background: var(--s-surface); }
+.shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.shot .ph { display: none; aspect-ratio: 3 / 2; place-items: center; text-align: center; padding: 20px; border: 1px dashed var(--todo); margin: 10px; border-radius: 8px; color: var(--todo); font-size: .9rem; background: rgba(244, 212, 124, .07); }
+.shot.no-img img { display: none; }
+.shot.no-img .ph { display: grid; }
+.shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; font-size: .9rem; background: linear-gradient(transparent, rgba(2,2,2,.82)); color: var(--cream-ink); }
+.shot.no-img figcaption { position: static; background: none; padding: 0 14px 12px; color: var(--s-muted); }
+
+/* Social Media */
+.post { aspect-ratio: 1; display: grid; place-content: center; text-align: center; gap: 10px; padding: 24px; background: radial-gradient(ellipse at 30% 20%, #3B2618, #0D0907 70%); color: var(--cream-ink); }
+.post b { font-size: 1.45rem; font-weight: 300; line-height: 1.2; }
+.post span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--copper); }
+.news { aspect-ratio: 1; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 18px; background: #F4ECE1; color: #2B1D14; font-size: .85rem; }
+.news .n-head { font-weight: 500; letter-spacing: .1em; font-size: .75rem; color: #97532C; }
+.news .n-img { height: 70px; border-radius: 6px; background: linear-gradient(135deg, #97532C, #DCCBB4); }
+.news .n-btn { justify-self: start; background: #2B1D14; color: #F3EADF; border-radius: 99px; padding: 3px 14px; font-size: .78rem; }
+
+/* Rechnungen: Ordner */
+.folders { padding: 14px 16px; display: grid; gap: 6px; font-size: .9rem; min-height: 190px; align-content: start; }
+.folders div { display: flex; align-items: center; gap: 10px; }
+.folders div.sub { padding-left: 26px; color: var(--s-muted); }
+.folders svg { flex: none; color: var(--copper); }
+.folders .count { margin-left: auto; font-size: .78rem; color: var(--s-muted); }
+
+/* KI-Ablauf */
+.flow { display: grid; gap: 0; padding: 16px; min-height: 190px; align-content: center; }
+.flow div { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--s-line); border-radius: 8px; background: var(--s-cell); font-size: .88rem; }
+.flow div b { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--copper); color: #120B07; font-size: .75rem; font-weight: 500; }
+.flow i { display: block; width: 1px; height: 12px; margin-left: 23px; background: var(--copper); }
+.prompt { padding: 16px; display: grid; gap: 10px; font-size: .88rem; min-height: 190px; align-content: start; }
+.prompt .q { justify-self: end; max-width: 85%; background: var(--copper); color: #120B07; padding: 7px 12px; border-radius: 12px 12px 2px 12px; }
+.prompt .a { max-width: 90%; background: var(--s-cell); padding: 7px 12px; border-radius: 12px 12px 12px 2px; color: var(--s-ink); }
+
+/* ---------- Ablauf ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; }
+.steps li { counter-increment: step; border-left: 1px solid var(--s-line); padding: 2px 22px 6px; display: grid; gap: 8px; align-content: start; }
 .steps li:first-child { border-left: 0; padding-left: 0; }
-.steps li::before {
-  content: counter(step);
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: 3rem;
-  line-height: 1;
-  color: var(--s-accent);
-  text-shadow: var(--s-glow);
-}
-.steps p { color: var(--s-muted); font-size: 1.05rem; }
+.steps li::before { content: counter(step); font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--s-accent); }
+.steps h4 { font-size: 1.1rem; }
+.steps p { color: var(--s-muted); font-size: 1rem; }
 
-/* About + price */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
-  align-items: start;
-}
-.about > div { display: grid; gap: 16px; }
-.about p { color: var(--s-muted); max-width: 32em; }
-.price-note {
-  border-left: 2px solid var(--s-accent);
-  padding: 4px 0 4px 24px;
-}
-.price-note strong {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 300;
-  color: var(--s-ink);
-}
-
-/* Contact */
-.contact {
-  position: relative;
-  background:
-    radial-gradient(ellipse 70% 90% at 0% 100%, rgba(201, 129, 82, .22), transparent 70%),
-    var(--black);
-}
-.contact-inner { display: grid; gap: 26px; }
-.mail {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(1.8rem, 5.6vw, 3.6rem);
-  letter-spacing: .02em;
-  color: var(--s-ink);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  line-height: 1.1;
-  text-shadow: 0 0 22px rgba(242, 217, 180, .3);
-}
+/* ---------- Über & Kontakt ---------- */
+.contact { background: radial-gradient(ellipse 70% 90% at 0% 100%, rgba(201, 129, 82, .2), transparent 70%), var(--black); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.contact-grid > div { display: grid; gap: 16px; }
+.contact-grid p { color: var(--s-muted); max-width: 32em; }
+.price-note { border-left: 2px solid var(--s-accent); padding: 2px 0 2px 20px; display: grid; gap: 4px; }
+.price-note strong { font-size: 1.5rem; font-weight: 300; color: var(--s-ink); }
+.mail { font-weight: 300; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: .02em; color: var(--s-ink); text-decoration: none; overflow-wrap: anywhere; line-height: 1.1; text-shadow: 0 0 22px rgba(242, 217, 180, .3); }
 .mail:hover { color: var(--glow); }
-.contact-meta { color: var(--s-muted); }
+.form { display: grid; gap: 14px; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form label { display: grid; gap: 6px; font-size: .9rem; color: var(--s-ink); }
+.form label span { color: var(--s-muted); font-size: .8rem; }
+.form input, .form select, .form textarea { font: inherit; font-size: 1rem; color: var(--s-ink); background: var(--espresso); border: 1px solid var(--s-line); border-radius: 10px; padding: 11px 14px; min-height: 22px; }
+.form textarea { min-height: 120px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--copper); outline-offset: 1px; border-color: var(--copper); }
+.form .hint { font-size: .85rem; }
+.form .hint a { color: var(--copper); }
+.form .sent { color: var(--glow); font-size: .95rem; min-height: 1.4em; }
+@media (max-width: 600px) { .form .row { grid-template-columns: 1fr; } }
 
-/* Legal */
-.legal { padding-block: 64px; border-top: 1px solid var(--s-line); }
-.legal h2 { font-size: 1.7rem; margin-bottom: 20px; }
-.legal-body { display: grid; gap: 14px; max-width: 42em; font-size: 1rem; color: var(--s-muted); }
-.legal-body h3 { font-size: 1.05rem; color: var(--s-ink); margin-top: 8px; }
-.placeholder-box {
-  border: 1px dashed var(--todo);
-  background: rgba(244, 212, 124, .12);
-  color: var(--todo);
-  border-radius: 6px;
-  padding: 16px 20px;
-}
+/* ---------- Rechtliches ---------- */
+.legal { padding-block: 56px; }
+[hidden] { display: none !important; }
+.legal-page { min-height: 70vh; }
+.legal-page .wrap { max-width: 46rem; }
+.legal-body, .legal-page h2 { overflow-wrap: anywhere; hyphens: auto; }
+.legal-page .back { display: inline-block; margin: 0 0 24px; color: var(--s-accent); text-decoration: none; }
+.legal-page .legal-body + .back { margin: 32px 0 0; }
 
-.site-footer { padding-block: 32px 48px; color: var(--cream-muted); font-size: .95rem; background: var(--black); }
-.site-footer a { color: var(--copper); }
+.legal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.legal h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.legal-body { display: grid; gap: 10px; font-size: .95rem; color: var(--s-muted); }
+.legal-body h4 { color: var(--s-ink); margin-top: 6px; font-size: 1rem; }
+.legal-body .table-scroll { overflow-x: auto; }
+.legal-body table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .85rem; overflow-wrap: normal; hyphens: manual; }
+.legal-body th, .legal-body td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid rgba(201, 129, 82, .3); }
+.legal-body th { color: var(--s-ink); font-weight: 500; border-bottom: 1px solid var(--copper); }
+.placeholder-box { border: 1px dashed var(--todo); background: rgba(244, 212, 124, .1); color: var(--todo); border-radius: 6px; padding: 14px 18px; }
+
+.site-footer { padding-block: 28px 40px; color: var(--cream-muted); font-size: .92rem; background: var(--black); border-top: 1px solid #241B15; }
+.site-footer a { color: var(--copper); text-decoration: none; }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .site-footer nav { display: flex; gap: 20px; }
+.site-footer .social { display: flex; gap: 12px; flex-wrap: wrap; }
+.site-footer .social a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--copper); border-radius: 999px; color: var(--copper); }
+.site-footer .social a:hover { background: var(--copper); color: var(--black); }
 
-/* Responsive */
+/* ---------- Bearbeitungsmodus ---------- */
+.edit-bar { position: fixed; z-index: 100; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 24px); padding: 10px 14px 10px 20px; background: #F4D47C; color: #2A1D05; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.45); font-size: .95rem; }
+.edit-bar button { font: inherit; font-weight: 500; border-radius: 999px; padding: 6px 16px; cursor: pointer; border: 1px solid #2A1D05; background: transparent; color: #2A1D05; }
+.edit-bar button.primary { background: #2A1D05; color: #F4D47C; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(244, 212, 124, .55); outline-offset: 2px; border-radius: 2px; cursor: text; }
+body.editing [contenteditable="true"]:hover, body.editing [contenteditable="true"]:focus { outline: 2px solid #F4D47C; }
+
+/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .services { grid-template-columns: 1fr; }
-  .split, .about { grid-template-columns: 1fr; gap: 40px; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .panel-intro, .contact-grid, .legal-grid { grid-template-columns: 1fr; gap: 28px; }
+  .examples.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .steps li:nth-child(3) { border-left: 0; padding-left: 0; }
-  .section { padding-block: 72px; }
-}
-@media (max-width: 560px) {
-  body { font-size: 1.0625rem; }
-  .brand img { height: 32px; }
-  .nav { gap: 18px; }
+  .benefit-list { grid-template-columns: 1fr; gap: 16px; }
+  .benefit-list li { border-left: 0; padding: 0; }
   .nav a.opt { display: none; }
-  .hero-inner { padding-block: 48px 64px; gap: 22px; }
-  .sheet .col-b { display: none; }
-  .sheet tbody td:nth-child(2) { white-space: normal; }
+}
+@media (max-width: 640px) {
+  .section { padding-block: 56px; }
+  .examples, .examples.three, .gallery { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; }
   .steps { grid-template-columns: 1fr; }
   .steps li { border-left: 0; padding-left: 0; }
+  .brand img { height: 28px; }
+  .nav { gap: 14px; }
+  .nav a:not(.nav-cta) { font-size: .9rem; }
+  .hero-inner { padding-block: 40px 48px; }
 }
 </style>
 </head>
@@ -418,110 +389,440 @@ mark.todo {
   <div class="wrap">
     <a class="brand" id="brand" href="#start"><img src="logo.jpg" alt="VEDIONA" width="1319" height="270"></a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a>
+      <!-- ✎ Menüpunkte -->
+      <a href="#dienstleistungen">Dienstleistungen</a>
       <a class="opt" href="#ablauf">Ablauf</a>
-      <a href="#kontakt">Kontakt</a>
+      <a class="opt" href="#kontakt">Über mich</a>
+      <a class="nav-cta" href="#kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
 
 <main id="start">
+
+  <!-- ============ START / HERO ============ -->
   <section class="hero" id="hero">
     <canvas id="network" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <img class="hero-logo" src="logo.jpg" alt="VEDIONA" width="1319" height="270">
+      <!-- ✎ Überschrift und Einleitung -->
       <h1>Ihre digitale Assistenz für alles, was im Büro liegen bleibt.</h1>
-      <p class="lead">Ich unterstütze Unternehmen remote aus meinem Homeoffice in Lippstadt. Von Excel-Tabellen über Angebote und Marketing bis zu fotorealistischen Renderings. Vollständig mit Microsoft&nbsp;365 und mit KI.</p>
+      <p class="lead">Remote aus Lippstadt: Ich übernehme Ihre Büroarbeit, von Excel und PowerPoint über Websites bis zu fotorealistischen Renderings. Zuverlässig, persönlich und mit KI.</p>
       <div class="actions">
         <a class="btn" href="#kontakt">Anfrage stellen</a>
-        <a class="btn btn-quiet" href="#leistungen">Leistungen ansehen</a>
+        <a class="btn btn-quiet" href="#dienstleistungen">Dienstleistungen ansehen</a>
       </div>
     </div>
   </section>
 
-  <section class="section tone-sand" id="leistungen">
+  <!-- ============ VORTEILE (ersetzt den alten Microsoft-365-Abschnitt) ============ -->
+  <section class="section tone-sand benefits" aria-label="Vorteile">
+    <div class="wrap">
+      <ul class="benefit-list">
+        <!-- ✎ Drei Vorteile -->
+        <li><h4>Flexibel nach Bedarf</h4><p>Stundenweise oder pro Projekt. Sie zahlen nur, was Sie wirklich brauchen.</p></li>
+        <li><h4>Ohne Einarbeitung</h4><p>Ich arbeite direkt in Ihren Microsoft-365-Programmen und Dateien.</p></li>
+        <li><h4>Persönlich und vertraulich</h4><p>Eine feste Ansprechpartnerin, die Ihre Unterlagen sorgfältig behandelt.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ DIENSTLEISTUNGEN (Reiter) ============ -->
+  <section class="section tone-espresso" id="dienstleistungen">
     <div class="wrap">
       <div class="section-head">
-        <h2>Leistungen</h2>
-        <p>Sie geben ab, was Zeit kostet. Ich erledige es zuverlässig und in den Programmen, die Sie ohnehin nutzen.</p>
+        <h2>Dienstleistungen</h2>
+        <p>Wählen Sie einen Bereich. Alle Beispiele passe ich individuell an Ihr Unternehmen an.</p>
       </div>
-      <div class="services">
-        <article class="service">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="3" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h24M2 17h24M11 3v22" stroke="currentColor" stroke-width="1.5"/></svg>
-          <h3>Excel-Tabellen und Auswertungen</h3>
-          <p>Ich baue Tabellen auf, pflege Listen und Daten, richte Formeln ein und bereite Zahlen übersichtlich auf.</p>
-        </article>
-        <article class="service">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 2h10l6 6v18H7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 2v6h6M11 15h8M11 20h8" stroke="currentColor" stroke-width="1.5"/></svg>
-          <h3>Angebote und Dokumente</h3>
-          <p>Angebote, Vorlagen, Briefe und Präsentationen in Word und PowerPoint. Sauber formatiert und in Ihrem Erscheinungsbild.</p>
-        </article>
-        <article class="service">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3l10 6v10l-10 6-10-6V9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 9l10 6 10-6M14 15v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          <h3>Fotorealistische Renderings</h3>
-          <p>Realistische Bilder von Produkten, Räumen und Ideen für Angebote, Präsentationen und Ihre Werbung.</p>
-        </article>
-        <article class="service">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 11v6h4l9 6V5l-9 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M21 10c1.5 1 2.5 2.4 2.5 4s-1 3-2.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>Marketingaufträge</h3>
-          <p>Texte und Grafiken für Social Media, Newsletter, Flyer und Ihre Website. Abgestimmt auf Ihre Zielgruppe.</p>
-        </article>
-        <article class="service">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 11h22M9 2v6M19 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>Büroorganisation</h3>
-          <p>Postfach, Termine, Ablage und Dateien in Outlook, Teams und OneDrive. Alles, was im Office dazugehört.</p>
-        </article>
-        <article class="service">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="6" cy="7" r="2" fill="currentColor"/><circle cx="20" cy="5" r="2" fill="currentColor"/><circle cx="23" cy="17" r="2" fill="currentColor"/><circle cx="11" cy="22" r="2" fill="currentColor"/><circle cx="12" cy="13" r="2" fill="currentColor"/><path d="M6 7l6 6 8-8M12 13l11 4M12 13l-1 9M23 17l-12 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-          <h3>Arbeiten mit KI</h3>
-          <p>Mit KI-Werkzeugen erledige ich Texte, Recherchen und Auswertungen schneller. Jedes Ergebnis prüfe ich selbst, bevor Sie es erhalten.</p>
-        </article>
+
+      <!-- Die Reiter werden automatisch aus den Bereichen unten erzeugt (Name = Text in <span class="eyebrow tab-name">) -->
+      <div class="tabs" id="tabs" role="tablist" aria-label="Dienstleistungen"></div>
+
+      <!-- ===== Reiter 1: EXCEL ===== -->
+      <div class="panel" id="excel" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">Excel</span>
+            <h3>Tabellen, die mitdenken</h3>
+            <p>Ich erstelle übersichtliche Tabellen und Auswertungen, die Sie sofort nutzen können. Mit sauberen Formeln, klarer Struktur und Diagrammen statt Zahlenchaos.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Auswertungen und Diagramme</li>
+              <li>Kalkulationen und Angebotsvorlagen</li>
+              <li>Kunden-, Artikel- und Preislisten</li>
+              <li>Projekt- und Zeitpläne</li>
+            </ul>
+            <a class="btn" href="#kontakt">Excel-Anfrage stellen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>So kann das aussehen</h4><p>Beispieldaten</p></div>
+        <div class="examples">
+          <figure class="ex">
+            <div class="sheet-bar"><span class="cellref">B6</span><span class="fx">fx</span><span class="formula">=SUMME(B2:B5)</span></div>
+            <div class="sheet-scroll"><table class="sheet">
+              <thead><tr><th>Quartal</th><th class="num">Umsatz</th><th class="num">Veränd.</th><th class="bar-cell">Verlauf</th></tr></thead>
+              <tbody>
+                <tr><td>Q1 2026</td><td class="num">18.400 €</td><td class="num">–</td><td class="bar-cell"><span class="bar" style="--w:71%"></span></td></tr>
+                <tr><td>Q2 2026</td><td class="num">22.150 €</td><td class="num up">+20,4 %</td><td class="bar-cell"><span class="bar" style="--w:86%"></span></td></tr>
+                <tr><td>Q3 2026</td><td class="num">25.900 €</td><td class="num up">+16,9 %</td><td class="bar-cell"><span class="bar" style="--w:100%"></span></td></tr>
+                <tr><td>Q4 2026</td><td class="num">21.300 €</td><td class="num down">−17,8 %</td><td class="bar-cell"><span class="bar" style="--w:82%"></span></td></tr>
+                <tr class="total"><td>Gesamt</td><td class="num">87.750 €</td><td></td><td></td></tr>
+              </tbody>
+            </table></div>
+            <figcaption><b>Umsatzauswertung</b> mit Veränderung und Balken direkt in der Tabelle</figcaption>
+          </figure>
+
+          <figure class="ex">
+            <div class="sheet-bar"><span class="cellref">D7</span><span class="fx">fx</span><span class="formula">=D5+D6</span></div>
+            <div class="sheet-scroll"><table class="sheet">
+              <thead><tr><th>Position</th><th class="num">Menge</th><th class="num">Preis</th><th class="num">Gesamt</th></tr></thead>
+              <tbody>
+                <tr><td>Beratung (Std.)</td><td class="num">6</td><td class="num">85,00 €</td><td class="num">510,00 €</td></tr>
+                <tr><td>Konzept und Entwurf</td><td class="num">1</td><td class="num">640,00 €</td><td class="num">640,00 €</td></tr>
+                <tr><td>Umsetzung (Std.)</td><td class="num">12</td><td class="num">75,00 €</td><td class="num">900,00 €</td></tr>
+                <tr class="total"><td>Netto</td><td></td><td></td><td class="num">2.050,00 €</td></tr>
+                <tr><td>MwSt. 19 %</td><td></td><td></td><td class="num">389,50 €</td></tr>
+                <tr class="total"><td>Brutto</td><td></td><td></td><td class="num">2.439,50 €</td></tr>
+              </tbody>
+            </table></div>
+            <figcaption><b>Angebotskalkulation</b>, die sich automatisch selbst berechnet</figcaption>
+          </figure>
+
+          <figure class="ex">
+            <div class="sheet-bar"><span class="cellref">D1</span><span class="fx">fx</span><span class="formula">Filter: Status = „nachfassen“</span></div>
+            <div class="sheet-scroll"><table class="sheet">
+              <thead><tr><th>Kunde</th><th>Ort</th><th>Letzter Kontakt</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Müller GmbH</td><td>Paderborn</td><td>04.11.2026</td><td><span class="chip ok">aktiv</span></td></tr>
+                <tr><td>Becker &amp; Söhne</td><td>Soest</td><td>28.10.2026</td><td><span class="chip warm">Angebot</span></td></tr>
+                <tr><td>Schreinerei Hoff</td><td>Lippstadt</td><td>12.10.2026</td><td><span class="chip hot">nachfassen</span></td></tr>
+                <tr><td>Kanzlei Wendt</td><td>Bielefeld</td><td>30.10.2026</td><td><span class="chip ok">aktiv</span></td></tr>
+              </tbody>
+            </table></div>
+            <figcaption><b>Kundenliste</b> mit Status und Filter, damit kein Kontakt verloren geht</figcaption>
+          </figure>
+
+          <figure class="ex">
+            <div class="sheet-bar"><span class="cellref">C2</span><span class="fx">fx</span><span class="formula">Bedingte Formatierung: Zeitraum</span></div>
+            <div class="sheet-scroll"><table class="sheet gantt">
+              <thead><tr><th>Aufgabe</th><th>KW 45</th><th>KW 46</th><th>KW 47</th><th>KW 48</th><th>KW 49</th></tr></thead>
+              <tbody>
+                <tr><td>Konzept</td><td class="g"><span></span></td><td class="g"><span></span></td><td class="g"></td><td class="g"></td><td class="g"></td></tr>
+                <tr><td>Daten sammeln</td><td class="g"></td><td class="g"><span></span></td><td class="g"><span></span></td><td class="g"></td><td class="g"></td></tr>
+                <tr><td>Auswertung</td><td class="g"></td><td class="g"></td><td class="g"><span></span></td><td class="g"><span></span></td><td class="g"><span class="light"></span></td></tr>
+                <tr><td>Präsentation</td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"><span></span></td></tr>
+              </tbody>
+            </table></div>
+            <figcaption><b>Projektplan</b> mit Zeitbalken, auf einen Blick lesbar</figcaption>
+          </figure>
+        </div>
       </div>
+
+      <!-- ===== Reiter 2: POWERPOINT ===== -->
+      <div class="panel" id="powerpoint" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">PowerPoint</span>
+            <h3>Präsentationen, die überzeugen</h3>
+            <p>Aus Stichpunkten und Zahlen mache ich klare, gut aussehende Folien in Ihrem Firmendesign. Für Kundentermine, Messen, Schulungen oder interne Meetings.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Präsentationen von Grund auf</li>
+              <li>Überarbeitung bestehender Folien</li>
+              <li>Master-Vorlagen im Firmendesign</li>
+              <li>Diagramme direkt aus Excel-Daten</li>
+            </ul>
+            <a class="btn" href="#kontakt">PowerPoint-Anfrage stellen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>So kann das aussehen</h4><p>Beispielfolien</p></div>
+        <div class="examples three">
+          <figure class="ex">
+            <div class="slide"><div class="s-in s-title"><span class="s-small">Messe 2027</span><span class="s-big">Unser Auftritt<br>in Halle 4</span></div></div>
+            <figcaption><b>Titelfolie</b> im Firmendesign</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="slide"><div class="s-in"><span class="s-h">Das Jahr in Zahlen</span>
+              <div class="kpis"><div><b>87 T€</b><span>Umsatz</span></div><div><b>+24 %</b><span>Wachstum</span></div><div><b>312</b><span>Aufträge</span></div></div></div></div>
+            <figcaption><b>Kennzahlen</b> auf einen Blick</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="slide"><div class="s-in"><span class="s-h">Umsatz je Quartal</span>
+              <div class="s-chart"><i style="--h:71%"></i><i style="--h:86%"></i><i style="--h:100%"></i><i style="--h:82%"></i></div>
+              <div class="s-labels"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div></div></div>
+            <figcaption><b>Diagrammfolie</b> aus Ihren Excel-Daten</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===== Reiter 3: WEBSITES ===== -->
+      <div class="panel" id="websites" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">Websites</span>
+            <h3>Ihre Website, wie Sie sie sich vorstellen</h3>
+            <p>Ich gestalte Websites für Unternehmen und Selbstständige, ganz nach Ihren Wünschen. Sie entscheiden, wie Ihre Website aussehen soll, und ich setze es um: von den Farben über den Aufbau bis zu den Inhalten.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Neue Website oder Onepager</li>
+              <li>Überarbeitung bestehender Seiten</li>
+              <li>Texte und Bilder für die Website</li>
+              <li>Laufende Pflege und Aktualisierung</li>
+            </ul>
+            <a class="btn" href="#kontakt">Website-Anfrage stellen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>So kann das aussehen</h4><p>Beispiel-Entwürfe</p></div>
+        <div class="examples three">
+          <figure class="ex">
+            <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>schreinerei-beispiel.de</span></div>
+              <div class="site"><div class="site-nav"><b>HOLZWERK</b><span>Leistungen · Projekte · Kontakt</span></div>
+                <div class="site-hero hero-wood"><b>Möbel nach Maß<br>aus der Region</b><em>Termin anfragen</em></div>
+                <div class="site-cards"><i></i><i></i><i></i></div></div></div>
+            <figcaption><b>Handwerksbetrieb</b> als Onepager</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>praxis-beispiel.de</span></div>
+              <div class="site"><div class="site-nav"><b>PRAXIS</b><span>Team · Angebot · Termine</span></div>
+                <div class="site-hero hero-calm"><b>Willkommen in<br>unserer Praxis</b><em>Online-Termin</em></div>
+                <div class="site-cards"><i></i><i></i><i></i></div></div></div>
+            <figcaption><b>Praxis oder Kanzlei</b>, ruhig und vertrauenswürdig</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="phone-wrap"><div class="phone"><span class="ph-top"></span><span class="ph-hero"></span><span class="ph-line"></span><span class="ph-btn"></span></div></div>
+            <figcaption><b>Handy-Ansicht</b>, für jedes Gerät optimiert</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===== Reiter 4: E-MAIL & ORGANISATION ===== -->
+      <div class="panel" id="email" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">E-Mail</span>
+            <h3>Ein Postfach, das Ordnung hält</h3>
+            <p>Ich sortiere und beantworte Ihre E-Mails. Damit Sie sich auf Ihre eigentliche Arbeit konzentrieren können.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Postfach sortieren und Regeln einrichten</li>
+              <li>E-Mails beantworten mit Textvorlagen</li>
+            </ul>
+            <a class="btn" href="#kontakt">Anfrage stellen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>So kann das aussehen</h4><p>Beispiele</p></div>
+        <div class="examples">
+          <figure class="ex">
+            <div class="mail-ui">
+              <ul><li class="on">Posteingang <b>3</b></li><li>Kunden</li><li>Rechnungen</li><li>Lieferanten</li><li>Erledigt</li></ul>
+              <div class="mail-list">
+                <div><strong>Becker &amp; Söhne</strong><span>Rückfrage zum Angebot</span></div>
+                <div><strong>Steuerbüro</strong><span>Unterlagen Oktober</span></div>
+                <div><strong>Müller GmbH</strong><span>Terminvorschlag</span></div>
+              </div>
+            </div>
+            <figcaption><b>Sortiertes Postfach</b> mit Ordnern und Regeln</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="tpl">
+              <span class="tpl-sub">Betreff: Ihre Anfrage vom <mark>Datum</mark></span>
+              <span>Guten Tag <mark>Name</mark>,</span>
+              <span>vielen Dank für Ihre Anfrage. Ihr Angebot erhalten Sie bis <mark>Datum</mark>.</span>
+              <span>Freundliche Grüße</span>
+            </div>
+            <figcaption><b>Textvorlagen</b> für wiederkehrende Antworten</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===== Reiter 5: RENDERINGS ===== -->
+      <div class="panel" id="renderings" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">Renderings</span>
+            <h3>Fotorealistische Renderings</h3>
+            <p>Ich erstelle realistische Bilder von Räumen, Produkten und Ideen. Das können neue Entwürfe sein, aber auch Ihre bestehenden Räume und Ihr Unternehmen, zum Beispiel neu eingerichtet oder in einer anderen Gestaltung. Ideal für Angebote, Präsentationen, Ihre Website und Social Media.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Räume, Einrichtung und Showrooms</li>
+              <li>Bestehende Räume neu in Szene gesetzt</li>
+              <li>Produkte in passender Umgebung</li>
+              <li>Mehrere Varianten zum Vergleich</li>
+              <li>Bilder für Werbung und Website</li>
+            </ul>
+            <a class="btn" href="#kontakt">Rendering anfragen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>Eigene Arbeiten</h4><p>Mit KI erstellt und von mir bearbeitet</p></div>
+        <div class="gallery">
+          <!-- ✎ Bilder: Dateien in den Ordner „bilder“ legen. Untertitel im <figcaption> ändern. -->
+          <figure class="shot"><img src="bilder/rendering-1.jpg" alt="Rendering Beispiel 1" loading="lazy" onerror="this.parentNode.classList.add('no-img')"><div class="ph">Bild einfügen:<br>bilder/rendering-1.jpg</div><figcaption>Wohnraum, Variante A</figcaption></figure>
+          <figure class="shot"><img src="bilder/rendering-2.jpg" alt="Rendering Beispiel 2" loading="lazy" onerror="this.parentNode.classList.add('no-img')"><div class="ph">Bild einfügen:<br>bilder/rendering-2.jpg</div><figcaption>Showroom, Variante B</figcaption></figure>
+          <figure class="shot"><img src="bilder/rendering-3.jpg" alt="Rendering Beispiel 3" loading="lazy" onerror="this.parentNode.classList.add('no-img')"><div class="ph">Bild einfügen:<br>bilder/rendering-3.jpg</div><figcaption>Produkt in Szene</figcaption></figure>
+          <figure class="shot"><img src="bilder/rendering-4.jpg" alt="Rendering Beispiel 4" loading="lazy" onerror="this.parentNode.classList.add('no-img')"><div class="ph">Bild einfügen:<br>bilder/rendering-4.jpg</div><figcaption>Außenansicht</figcaption></figure>
+        </div>
+      </div>
+
+      <!-- ===== Reiter 6: SOCIAL MEDIA ===== -->
+      <div class="panel" id="social-media" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">Social Media</span>
+            <h3>Regelmäßig sichtbar bleiben</h3>
+            <p>Ich plane und gestalte Ihre Beiträge und Newsletter, damit Ihr Unternehmen regelmäßig und einheitlich auftritt. Ohne dass Sie sich jede Woche selbst darum kümmern müssen.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Beiträge für Instagram, Facebook und LinkedIn</li>
+              <li>Newsletter gestalten und versenden</li>
+              <li>Redaktionsplan für mehrere Wochen</li>
+              <li>Flyer und Werbegrafiken</li>
+            </ul>
+            <a class="btn" href="#kontakt">Anfrage stellen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>So kann das aussehen</h4><p>Beispiele</p></div>
+        <div class="examples three">
+          <figure class="ex">
+            <div class="post"><span>Neu im Sortiment</span><b>Handgemacht.<br>Aus der Region.</b></div>
+            <figcaption><b>Social-Media-Beitrag</b> im einheitlichen Look</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="news"><span class="n-head">NEWSLETTER · NOVEMBER</span><span class="n-img"></span><span>Unsere Öffnungszeiten zum Jahresende und drei Neuheiten für Ihr Zuhause.</span><span class="n-btn">Mehr erfahren</span></div>
+            <figcaption><b>Newsletter</b> für Ihre Kunden</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="sheet-scroll"><table class="sheet">
+              <thead><tr><th>Datum</th><th>Kanal</th><th>Thema</th></tr></thead>
+              <tbody>
+                <tr><td>Mo 16.11.</td><td>Instagram</td><td>Projekt-Vorstellung</td></tr>
+                <tr><td>Do 19.11.</td><td>LinkedIn</td><td>Tipp der Woche</td></tr>
+                <tr><td>Mo 23.11.</td><td>Instagram</td><td>Blick hinter die Kulissen</td></tr>
+                <tr><td>Fr 27.11.</td><td>Newsletter</td><td>Angebote Dezember</td></tr>
+              </tbody>
+            </table></div>
+            <figcaption><b>Redaktionsplan</b>, damit nichts vergessen wird</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===== Reiter 7: RECHNUNGEN & BELEGE ===== -->
+      <div class="panel" id="rechnungen" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">Rechnungen &amp; Belege</span>
+            <h3>Vorbereitende Buchhaltung</h3>
+            <p>Ich schreibe Ihre Rechnungen, behalte offene Zahlungen im Blick und sortiere Ihre Belege so, dass Ihr Steuerbüro direkt damit arbeiten kann. Steuerberatung übernehme ich nicht.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Rechnungen und Angebote schreiben</li>
+              <li>Offene Posten und Zahlungserinnerungen</li>
+              <li>Belege sammeln, benennen und ablegen</li>
+              <li>Monatsunterlagen für das Steuerbüro</li>
+            </ul>
+            <a class="btn" href="#kontakt">Anfrage stellen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>So kann das aussehen</h4><p>Beispieldaten</p></div>
+        <div class="examples three">
+          <figure class="ex">
+            <div class="sheet-scroll"><table class="sheet">
+              <thead><tr><th>Rechnung</th><th class="num">Betrag</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>RE-2026-041</td><td class="num">1.190,00 €</td><td><span class="chip ok">bezahlt</span></td></tr>
+                <tr><td>RE-2026-042</td><td class="num">2.439,50 €</td><td><span class="chip warm">offen</span></td></tr>
+                <tr><td>RE-2026-043</td><td class="num">476,00 €</td><td><span class="chip hot">überfällig</span></td></tr>
+                <tr><td>RE-2026-044</td><td class="num">890,00 €</td><td><span class="chip warm">offen</span></td></tr>
+              </tbody>
+            </table></div>
+            <figcaption><b>Offene Posten</b> mit Status auf einen Blick</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="folders">
+              <div><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M1 3h6l2 2h8v10H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Belege 2026</div>
+              <div class="sub"><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M1 3h6l2 2h8v10H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>09 September<span class="count">48 Belege</span></div>
+              <div class="sub"><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M1 3h6l2 2h8v10H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>10 Oktober<span class="count">52 Belege</span></div>
+              <div class="sub"><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M1 3h6l2 2h8v10H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>11 November<span class="count">in Arbeit</span></div>
+              <div class="sub">2026-11-04_Tankstelle_45,20.pdf</div>
+              <div class="sub">2026-11-06_Buerobedarf_89,90.pdf</div>
+            </div>
+            <figcaption><b>Belegablage</b> mit einheitlichen Dateinamen</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="tpl">
+              <span class="tpl-sub">Monatsabschluss Oktober</span>
+              <ul class="checklist">
+                <li>Ausgangsrechnungen vollständig</li>
+                <li>Eingangsbelege sortiert</li>
+                <li>Kontoauszüge abgeglichen</li>
+                <li>An Steuerbüro übermittelt</li>
+              </ul>
+            </div>
+            <figcaption><b>Checkliste</b> für jeden Monat</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===== Reiter 8: KI & AUTOMATISIERUNG ===== -->
+      <div class="panel" id="ki" role="tabpanel">
+        <div class="panel-intro">
+          <div class="panel-text">
+            <span class="eyebrow tab-name">KI &amp; Automatisierung</span>
+            <h3>Routinearbeit, die sich selbst erledigt</h3>
+            <p>Viele Unternehmen wissen, dass KI helfen kann, aber nicht wie. Ich richte praktische Abläufe in Microsoft 365 ein und zeige Ihrem Team, wie KI im Alltag Zeit spart.</p>
+          </div>
+          <div class="panel-side">
+            <ul class="checklist">
+              <li>Automatische Abläufe mit Power Automate</li>
+              <li>Copilot und KI sinnvoll einsetzen</li>
+              <li>Vorlagen und Anleitungen für Ihr Team</li>
+              <li>Protokolle und Zusammenfassungen</li>
+            </ul>
+            <a class="btn" href="#kontakt">Anfrage stellen</a>
+          </div>
+        </div>
+        <div class="examples-head"><h4>So kann das aussehen</h4><p>Beispiele</p></div>
+        <div class="examples three">
+          <figure class="ex">
+            <div class="flow">
+              <div><b>1</b>Rechnung kommt per E-Mail</div><i></i>
+              <div><b>2</b>PDF wird in OneDrive gespeichert</div><i></i>
+              <div><b>3</b>Eintrag in der Excel-Liste</div><i></i>
+              <div><b>4</b>Hinweis an Sie in Teams</div>
+            </div>
+            <figcaption><b>Automatischer Ablauf</b>, einmal eingerichtet</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="prompt">
+              <span class="q">Fasse die Besprechung zusammen und liste die Aufgaben auf.</span>
+              <span class="a">3 Beschlüsse, 5 Aufgaben mit Verantwortlichen und Terminen …</span>
+            </div>
+            <figcaption><b>Besprechungsprotokoll</b> in Sekunden</figcaption>
+          </figure>
+          <figure class="ex">
+            <div class="tpl">
+              <span class="tpl-sub">KI-Leitfaden für Ihr Team</span>
+              <ul class="checklist">
+                <li>Fertige Vorlagen für E-Mails und Angebote</li>
+                <li>Was KI darf und was nicht</li>
+                <li>Datenschutz im Alltag</li>
+              </ul>
+            </div>
+            <figcaption><b>Leitfaden</b>, damit alle sicher damit arbeiten</figcaption>
+          </figure>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <section class="section tone-espresso" id="werkzeuge">
-    <div class="wrap split">
-      <div class="split-text">
-        <h2>Ich arbeite komplett mit Microsoft&nbsp;365</h2>
-        <p>Sie müssen nichts Neues einrichten. Ich arbeite direkt in Ihren Dateien oder liefere die Ergebnisse in den gewohnten Formaten.</p>
-        <ul class="tools" aria-label="Programme">
-          <li>Excel</li>
-          <li>Word</li>
-          <li>PowerPoint</li>
-          <li>Outlook</li>
-          <li>Teams</li>
-          <li>OneDrive</li>
-          <li class="ai">KI-Werkzeuge</li>
-        </ul>
-      </div>
-
-      <figure class="sheet" aria-label="Beispiel für eine Aufgabenliste">
-        <div class="sheet-bar">
-          <span class="cellref" id="cellref">C4</span>
-          <span class="fx" aria-hidden="true">fx</span>
-          <span class="formula">=ERLEDIGT(Ihre Aufgaben)</span>
-        </div>
-        <div class="sheet-scroll">
-          <table>
-            <thead>
-              <tr><th class="rowh" scope="col"></th><th scope="col">A</th><th scope="col" class="col-b">B</th><th scope="col">C</th></tr>
-            </thead>
-            <tbody>
-              <tr class="head"><th class="rowh" scope="row">1</th><td>Aufgabe</td><td class="col-b">Programm</td><td>Status</td></tr>
-              <tr><th class="rowh" scope="row">2</th><td>Angebot für Neukunden schreiben</td><td class="col-b">Word</td><td class="status"><span class="chip" data-state="done">erledigt</span></td></tr>
-              <tr><th class="rowh" scope="row">3</th><td>Umsatzliste Q3 auswerten</td><td class="col-b">Excel</td><td class="status"><span class="chip" data-state="done">erledigt</span></td></tr>
-              <tr class="sel"><th class="rowh" scope="row">4</th><td>Rendering Showroom, Variante B</td><td class="col-b">KI</td><td class="status"><span class="chip" data-state="doing">in Arbeit</span></td></tr>
-              <tr><th class="rowh" scope="row">5</th><td>Newsletter für November</td><td class="col-b">Outlook</td><td class="status"><span class="chip" data-state="doing">in Arbeit</span></td></tr>
-              <tr><th class="rowh" scope="row">6</th><td>Präsentation für die Messe</td><td class="col-b">PowerPoint</td><td class="status"><span class="chip" data-state="open">offen</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <figcaption>Beispiele für typische Aufträge</figcaption>
-      </figure>
-    </div>
-  </section>
-
+  <!-- ============ ABLAUF ============ -->
   <section class="section tone-sand" id="ablauf">
     <div class="wrap">
       <div class="section-head">
@@ -529,74 +830,205 @@ mark.todo {
         <p>Vollständig remote. Sie sparen sich Einarbeitung, Arbeitsplatz und feste Personalkosten.</p>
       </div>
       <ol class="steps">
-        <li><h3>Sie schreiben mir</h3><p>Kurz per E-Mail: worum es geht und bis wann Sie es brauchen.</p></li>
-        <li><h3>Wir stimmen uns ab</h3><p>Umfang, Zugänge und Preis klären wir vorab, gern in einem kurzen Teams-Call.</p></li>
-        <li><h3>Ich setze um</h3><p>Ich arbeite remote und halte Sie auf dem Laufenden.</p></li>
-        <li><h3>Sie erhalten das Ergebnis</h3><p>Fertig, geprüft und in dem Format, das Sie brauchen.</p></li>
+        <li><h4>Sie schreiben mir</h4><p>Kurz per E-Mail: worum es geht und bis wann Sie es brauchen.</p></li>
+        <li><h4>Wir stimmen uns ab</h4><p>Umfang, Zugänge und Preis klären wir vorab: per E-Mail, telefonisch oder in einem kurzen Teams-Call.</p></li>
+        <li><h4>Ich setze um</h4><p>Ich arbeite remote und halte Sie auf dem Laufenden.</p></li>
+        <li><h4>Sie erhalten das Ergebnis</h4><p>Fertig, geprüft und in dem Format, das Sie brauchen.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="section tone-espresso" id="ueber">
-    <div class="wrap about">
+  <!-- ============ ÜBER MICH + KONTAKT ============ -->
+  <section class="section contact" id="kontakt">
+    <div class="wrap contact-grid">
       <div>
         <h2>Über VEDIONA</h2>
-        <p>Hinter VEDIONA stehe ich, Diana <mark class="todo">[Nachname]</mark>. Als Einzelunternehmerin unterstütze ich von Lippstadt aus Unternehmen, die Hilfe im Büro brauchen, ohne dafür eine feste Stelle zu schaffen.</p>
-      </div>
-      <div class="price-note">
-        <strong>Preise auf Anfrage</strong>
-        <p>Jeder Auftrag ist anders. Beschreiben Sie mir kurz Ihr Anliegen, und Sie erhalten ein unverbindliches Angebot.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact" id="kontakt">
-    <div class="wrap contact-inner">
-      <h2>Kontakt</h2>
-      <a class="mail" href="mailto:diana@vediona.de">diana@vediona.de</a>
-      <div class="actions">
-        <a class="btn" href="mailto:diana@vediona.de?subject=Anfrage%20digitale%20Assistenz">E-Mail schreiben</a>
-        <button class="btn btn-quiet" type="button" id="copy-mail">Adresse kopieren</button>
-      </div>
-      <p class="contact-meta">VEDIONA, 59556 Lippstadt. Ich arbeite remote für Unternehmen in der Region und deutschlandweit.</p>
-    </div>
-  </section>
-
-  <section class="section legal tone-espresso" id="impressum">
-    <div class="wrap">
-      <h2>Impressum</h2>
-      <div class="legal-body">
-        <h3>Angaben gemäß § 5 DDG</h3>
-        <p>VEDIONA<br>
-        Inhaberin: Diana <mark class="todo">[Nachname]</mark><br>
-        <mark class="todo">[Straße und Hausnummer]</mark><br>
-        59556 Lippstadt</p>
-        <h3>Kontakt</h3>
-        <p>E-Mail: diana@vediona.de<br>
-        Telefon: <mark class="todo">[Telefonnummer]</mark></p>
-        <h3>Umsatzsteuer</h3>
-        <p><mark class="todo">[USt-IdNr., falls vorhanden, oder Hinweis auf die Kleinunternehmerregelung]</mark></p>
-        <h3>Rechtsform</h3>
-        <p>Einzelunternehmen</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section legal tone-espresso" id="datenschutz">
-    <div class="wrap">
-      <h2>Datenschutzerklärung</h2>
-      <div class="legal-body">
-        <div class="placeholder-box">
-          <p>Hier kommt die Datenschutzerklärung hinein, bevor die Website online geht.</p>
+        <p>Hinter VEDIONA stehe ich, Diana Blakaj. Als Einzelunternehmerin unterstütze ich Unternehmen, die Hilfe im Büro brauchen, ohne dafür eine feste Stelle zu schaffen.</p>
+        <div class="price-note">
+          <strong>Preise auf Anfrage</strong>
+          <p>Jeder Auftrag ist anders. Beschreiben Sie mir kurz Ihr Anliegen, und Sie erhalten ein unverbindliches Angebot.</p>
         </div>
       </div>
+      <div>
+        <h2>Kontakt</h2>
+        <p>Schreiben Sie mir eine E-Mail:</p>
+        <a class="mail" href="mailto:diana@vediona.de">diana@vediona.de</a>
+        <p>Oder rufen Sie mich an: <a href="tel:+4917681660057">+49 176 81660057</a></p>
+        <p>VEDIONA, 59556 Lippstadt. Ich arbeite remote für Unternehmen in der Region und deutschlandweit.</p>
+      </div>
     </div>
   </section>
+
 </main>
+
+<!-- ============ IMPRESSUM + DATENSCHUTZ (eigene Ansicht, nur über den Footer) ============ -->
+<section class="section legal legal-page tone-espresso" id="impressum" hidden>
+  <div class="wrap">
+    <a class="back" href="#start">← Zurück zur Startseite</a>
+        <h2>Impressum</h2>
+        <div class="legal-body">
+          <h4>Angaben gemäß § 5 DDG</h4>
+          <p>VEDIONA<br>Inhaberin: Diana Blakaj<br>Am Kurpark 8<br>59556 Lippstadt</p>
+          <h4>Kontakt</h4>
+          <p>Telefon: +49 176 81660057<br>E-Mail: diana@vediona.de</p>
+          <h4>Umsatzsteuer-ID</h4>
+          <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>DE452533091</p>
+          <h4>Verbraucherstreitbeilegung/Universalschlichtungsstelle</h4>
+          <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+          <p>Quelle: <a href="https://www.e-recht24.de/impressum-generator.html" target="_blank" rel="noopener">eRecht24</a></p>
+        </div>
+          <a class="back" href="#start">← Zurück zur Startseite</a>
+  </div>
+</section>
+<section class="section legal legal-page tone-espresso" id="datenschutz" hidden>
+  <div class="wrap">
+    <a class="back" href="#start">← Zurück zur Startseite</a>
+        <h2>Datenschutzerklärung</h2>
+        <div class="legal-body">
+          <h4>1. Datenschutz auf einen Blick</h4>
+          <p><strong>Allgemeine Hinweise</strong></p>
+          <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Ausführliche Informationen zum Thema Datenschutz entnehmen Sie unserer unter diesem Text aufgeführten Datenschutzerklärung.</p>
+          <p><strong>Wer ist verantwortlich für die Datenerfassung auf dieser Website?</strong></p>
+          <p>Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Abschnitt „Hinweis zur verantwortlichen Stelle“ in dieser Datenschutzerklärung entnehmen.</p>
+          <p><strong>Wie erfassen wir Ihre Daten?</strong></p>
+          <p>Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen, z. B. wenn Sie uns eine E-Mail schreiben oder uns anrufen.</p>
+          <p>Andere Daten werden automatisch beim Besuch der Website durch die IT-Systeme unseres Hosters erfasst. Das sind vor allem technische Daten (z. B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie diese Website betreten.</p>
+          <p><strong>Wofür nutzen wir Ihre Daten?</strong></p>
+          <p>Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Sofern über die Website Verträge angebahnt werden, werden die übermittelten Daten auch für Vertragsangebote, Aufträge oder sonstige Anfragen verarbeitet.</p>
+          <p><strong>Welche Rechte haben Sie bezüglich Ihrer Daten?</strong></p>
+          <p>Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen. Wenn Sie eine Einwilligung zur Datenverarbeitung erteilt haben, können Sie diese Einwilligung jederzeit für die Zukunft widerrufen. Außerdem haben Sie das Recht, unter bestimmten Umständen die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen. Des Weiteren steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.</p>
+          <p>Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit an uns wenden.</p>
+
+          <h4>2. Hosting</h4>
+          <p><strong>Externes Hosting</strong></p>
+          <p>Diese Website wird extern gehostet. Die personenbezogenen Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert. Hierbei kann es sich v. a. um IP-Adressen, Meta- und Kommunikationsdaten, Websitezugriffe und sonstige Daten, die über eine Website generiert werden, handeln.</p>
+          <p>Das externe Hosting erfolgt zum Zwecke der Vertragserfüllung gegenüber unseren potenziellen und bestehenden Kunden (Art. 6 Abs. 1 lit. b DSGVO) und im Interesse einer sicheren, schnellen und effizienten Bereitstellung unseres Online-Angebots durch einen professionellen Anbieter (Art. 6 Abs. 1 lit. f DSGVO).</p>
+          <p>Unser Hoster verarbeitet Ihre Daten nur insoweit, wie dies zur Erfüllung seiner Leistungspflichten erforderlich ist.</p>
+          <p>Wir setzen folgenden Hoster ein:<br>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA</p>
+          <p><strong>Server-Log-Dateien</strong></p>
+          <p>Der Hoster erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser automatisch übermittelt. Dies sind: Browsertyp und Browserversion, verwendetes Betriebssystem, Referrer URL, Uhrzeit der Serveranfrage und IP-Adresse. Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Die Erfassung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO; wir haben ein berechtigtes Interesse an der technisch fehlerfreien Darstellung und Sicherheit unserer Website.</p>
+          <p><strong>Datenübermittlung in die USA</strong></p>
+          <p>Da GitHub seinen Sitz in den USA hat, können dabei personenbezogene Daten in die USA übermittelt werden. Die Datenübertragung wird auf die Standardvertragsklauseln der EU-Kommission gestützt. Weitere Informationen finden Sie in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+
+          <h4>3. Allgemeine Hinweise und Pflichtinformationen</h4>
+          <p><strong>Datenschutz</strong></p>
+          <p>Die Betreiberin dieser Seiten nimmt den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
+          <p>Wir weisen darauf hin, dass die Datenübertragung im Internet (z. B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
+          <p><strong>Hinweis zur verantwortlichen Stelle</strong></p>
+          <p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:</p>
+          <p>VEDIONA – Inhaberin Diana Blakaj<br>Am Kurpark 8<br>59556 Lippstadt<br>Telefon: +49 176 81660057<br>E-Mail: diana@vediona.de</p>
+          <p>Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z. B. Namen, E-Mail-Adressen o. Ä.) entscheidet.</p>
+          <p><strong>Speicherdauer</strong></p>
+          <p>Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die Speicherung Ihrer personenbezogenen Daten haben (z. B. steuer- oder handelsrechtliche Aufbewahrungsfristen); im letztgenannten Fall erfolgt die Löschung nach Fortfall dieser Gründe.</p>
+          <p><strong>Allgemeine Hinweise zu den Rechtsgrundlagen der Datenverarbeitung auf dieser Website</strong></p>
+          <p>Sofern Sie in die Datenverarbeitung eingewilligt haben, verarbeiten wir Ihre personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO bzw. Art. 9 Abs. 2 lit. a DSGVO, sofern besondere Datenkategorien nach Art. 9 Abs. 1 DSGVO verarbeitet werden. Sind Ihre Daten zur Vertragserfüllung oder zur Durchführung vorvertraglicher Maßnahmen erforderlich, verarbeiten wir Ihre Daten auf Grundlage des Art. 6 Abs. 1 lit. b DSGVO. Des Weiteren verarbeiten wir Ihre Daten, sofern diese zur Erfüllung einer rechtlichen Verpflichtung erforderlich sind, auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO. Die Datenverarbeitung kann ferner auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1 lit. f DSGVO erfolgen. Über die jeweils im Einzelfall einschlägigen Rechtsgrundlagen wird in den folgenden Absätzen dieser Datenschutzerklärung informiert.</p>
+          <p><strong>Empfänger von personenbezogenen Daten</strong></p>
+          <p>Im Rahmen unserer Geschäftstätigkeit arbeiten wir mit verschiedenen externen Stellen zusammen. Dabei ist teilweise auch eine Übermittlung von personenbezogenen Daten an diese externen Stellen erforderlich. Wir geben personenbezogene Daten nur dann an externe Stellen weiter, wenn dies im Rahmen einer Vertragserfüllung erforderlich ist, wenn wir gesetzlich hierzu verpflichtet sind (z. B. Weitergabe von Daten an Steuerbehörden), wenn wir ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO an der Weitergabe haben oder wenn eine sonstige Rechtsgrundlage die Datenweitergabe erlaubt.</p>
+          <p><strong>Widerruf Ihrer Einwilligung zur Datenverarbeitung</strong></p>
+          <p>Viele Datenverarbeitungsvorgänge sind nur mit Ihrer ausdrücklichen Einwilligung möglich. Sie können eine bereits erteilte Einwilligung jederzeit widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unberührt.</p>
+          <p><strong>Widerspruchsrecht gegen die Datenerhebung in besonderen Fällen sowie gegen Direktwerbung (Art. 21 DSGVO)</strong></p>
+          <p>WENN DIE DATENVERARBEITUNG AUF GRUNDLAGE VON ART. 6 ABS. 1 LIT. E ODER F DSGVO ERFOLGT, HABEN SIE JEDERZEIT DAS RECHT, AUS GRÜNDEN, DIE SICH AUS IHRER BESONDEREN SITUATION ERGEBEN, GEGEN DIE VERARBEITUNG IHRER PERSONENBEZOGENEN DATEN WIDERSPRUCH EINZULEGEN; DIES GILT AUCH FÜR EIN AUF DIESE BESTIMMUNGEN GESTÜTZTES PROFILING. DIE JEWEILIGE RECHTSGRUNDLAGE, AUF DENEN EINE VERARBEITUNG BERUHT, ENTNEHMEN SIE DIESER DATENSCHUTZERKLÄRUNG. WENN SIE WIDERSPRUCH EINLEGEN, WERDEN WIR IHRE BETROFFENEN PERSONENBEZOGENEN DATEN NICHT MEHR VERARBEITEN, ES SEI DENN, WIR KÖNNEN ZWINGENDE SCHUTZWÜRDIGE GRÜNDE FÜR DIE VERARBEITUNG NACHWEISEN, DIE IHRE INTERESSEN, RECHTE UND FREIHEITEN ÜBERWIEGEN ODER DIE VERARBEITUNG DIENT DER GELTENDMACHUNG, AUSÜBUNG ODER VERTEIDIGUNG VON RECHTSANSPRÜCHEN (WIDERSPRUCH NACH ART. 21 ABS. 1 DSGVO).</p>
+          <p>WERDEN IHRE PERSONENBEZOGENEN DATEN VERARBEITET, UM DIREKTWERBUNG ZU BETREIBEN, SO HABEN SIE DAS RECHT, JEDERZEIT WIDERSPRUCH GEGEN DIE VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE DERARTIGER WERBUNG EINZULEGEN; DIES GILT AUCH FÜR DAS PROFILING, SOWEIT ES MIT SOLCHER DIREKTWERBUNG IN VERBINDUNG STEHT. WENN SIE WIDERSPRECHEN, WERDEN IHRE PERSONENBEZOGENEN DATEN ANSCHLIESSEND NICHT MEHR ZUM ZWECKE DER DIREKTWERBUNG VERWENDET (WIDERSPRUCH NACH ART. 21 ABS. 2 DSGVO).</p>
+          <p><strong>Beschwerderecht bei der zuständigen Aufsichtsbehörde</strong></p>
+          <p>Im Falle von Verstößen gegen die DSGVO steht den Betroffenen ein Beschwerderecht bei einer Aufsichtsbehörde, insbesondere in dem Mitgliedstaat ihres gewöhnlichen Aufenthalts, ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes zu. Das Beschwerderecht besteht unbeschadet anderweitiger verwaltungsrechtlicher oder gerichtlicher Rechtsbehelfe.</p>
+          <p><strong>Recht auf Datenübertragbarkeit</strong></p>
+          <p>Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung oder in Erfüllung eines Vertrags automatisiert verarbeiten, an sich oder an einen Dritten in einem gängigen, maschinenlesbaren Format aushändigen zu lassen. Sofern Sie die direkte Übertragung der Daten an einen anderen Verantwortlichen verlangen, erfolgt dies nur, soweit es technisch machbar ist.</p>
+          <p><strong>Auskunft, Berichtigung und Löschung</strong></p>
+          <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung und ggf. ein Recht auf Berichtigung oder Löschung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema personenbezogene Daten können Sie sich jederzeit an uns wenden.</p>
+          <p><strong>Recht auf Einschränkung der Verarbeitung</strong></p>
+          <p>Sie haben das Recht, die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen. Hierzu können Sie sich jederzeit an uns wenden. Das Recht auf Einschränkung der Verarbeitung besteht in folgenden Fällen:</p>
+          <ul>
+            <li>Wenn Sie die Richtigkeit Ihrer bei uns gespeicherten personenbezogenen Daten bestreiten, benötigen wir in der Regel Zeit, um dies zu überprüfen. Für die Dauer der Prüfung haben Sie das Recht, die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.</li>
+            <li>Wenn die Verarbeitung Ihrer personenbezogenen Daten unrechtmäßig geschah/geschieht, können Sie statt der Löschung die Einschränkung der Datenverarbeitung verlangen.</li>
+            <li>Wenn wir Ihre personenbezogenen Daten nicht mehr benötigen, Sie sie jedoch zur Ausübung, Verteidigung oder Geltendmachung von Rechtsansprüchen benötigen, haben Sie das Recht, statt der Löschung die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.</li>
+            <li>Wenn Sie einen Widerspruch nach Art. 21 Abs. 1 DSGVO eingelegt haben, muss eine Abwägung zwischen Ihren und unseren Interessen vorgenommen werden. Solange noch nicht feststeht, wessen Interessen überwiegen, haben Sie das Recht, die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen.</li>
+          </ul>
+          <p>Wenn Sie die Verarbeitung Ihrer personenbezogenen Daten eingeschränkt haben, dürfen diese Daten – von ihrer Speicherung abgesehen – nur mit Ihrer Einwilligung oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen oder zum Schutz der Rechte einer anderen natürlichen oder juristischen Person oder aus Gründen eines wichtigen öffentlichen Interesses der Europäischen Union oder eines Mitgliedstaats verarbeitet werden.</p>
+          <p><strong>SSL- bzw. TLS-Verschlüsselung</strong></p>
+          <p>Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von „http://“ auf „https://“ wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.</p>
+          <p><strong>Widerspruch gegen Werbe-E-Mails</strong></p>
+          <p>Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit widersprochen. Die Betreiberin der Seiten behält sich ausdrücklich rechtliche Schritte im Falle der unverlangten Zusendung von Werbeinformationen, etwa durch Spam-E-Mails, vor.</p>
+
+          <h4>4. Datenerfassung auf dieser Website</h4>
+          <p><strong>Anfrage per E-Mail oder Telefon</strong></p>
+          <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, wird Ihre Anfrage inklusive aller daraus hervorgehenden personenbezogenen Daten (Name, Anfrage) zum Zwecke der Bearbeitung Ihres Anliegens bei uns gespeichert und verarbeitet. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+          <p>Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+          <p>Die von Ihnen an uns per Kontaktanfragen übersandten Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihres Anliegens). Zwingende gesetzliche Bestimmungen – insbesondere gesetzliche Aufbewahrungsfristen – bleiben unberührt.</p>
+          <p><strong>E-Mail-Dienst Microsoft 365</strong></p>
+          <p>Für unsere E-Mail-Kommunikation nutzen wir Microsoft 365 (Outlook). Anbieter ist die Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, D18 P521, Irland. Ihre E-Mails werden dabei auf Servern von Microsoft gespeichert. Eine Übermittlung in die USA ist nicht auszuschließen; sie wird auf die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework gestützt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO; wir haben ein berechtigtes Interesse an einer zuverlässigen und sicheren E-Mail-Kommunikation.</p>
+          <p><strong>Dateiablage und Tabellen in Microsoft 365 (Excel, OneDrive, SharePoint)</strong></p>
+          <p>Dokumente und Tabellen (z. B. Excel-Dateien), die wir im Rahmen von Anfragen und Aufträgen erstellen oder von Ihnen erhalten, speichern wir in unserem geschäftlichen Microsoft-365-Konto (OneDrive bzw. SharePoint). Anbieter ist ebenfalls die Microsoft Ireland Operations Limited (Anschrift siehe oben). Mit Microsoft besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO (Microsoft Products and Services Data Protection Addendum). Eine Übermittlung in die USA ist nicht auszuschließen; sie wird auf die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework gestützt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Speicherung der Durchführung eines Auftrags oder vorvertraglicher Maßnahmen dient, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und geordneten Ablage). Weitere Informationen: <a href="https://privacy.microsoft.com/de-de/privacystatement" target="_blank" rel="noopener">Datenschutzerklärung von Microsoft</a>.</p>
+          <p><strong>Verarbeitung von Kunden- und Vertragsdaten</strong></p>
+          <p>Wir erheben, verarbeiten und nutzen personenbezogene Kunden- und Vertragsdaten (z. B. Name, Firma, Anschrift, E-Mail-Adresse, Rechnungsdaten) zur Begründung, inhaltlichen Ausgestaltung und Durchführung von Aufträgen sowie zur Erstellung von Angeboten und Rechnungen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Steuer- und handelsrechtliche Aufbewahrungspflichten erfüllen wir auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO.</p>
+          <p>Die erhobenen Kundendaten werden nach Abschluss des Auftrags bzw. Beendigung der Geschäftsbeziehung und Ablauf der ggf. bestehenden gesetzlichen Aufbewahrungsfristen gelöscht.</p>
+
+          <h4>5. Links zu sozialen Medien</h4>
+          <p>Auf dieser Website finden Sie Links zu unseren Profilen bei Instagram (Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland) und LinkedIn (LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Irland). Es handelt sich um einfache Links, keine eingebundenen Plugins. Beim bloßen Besuch dieser Website werden keine Daten an diese Dienste übertragen. Erst wenn Sie einen Link anklicken, verlassen Sie unsere Website; für die Datenverarbeitung auf der jeweiligen Plattform gelten deren Datenschutzbestimmungen.</p>
+
+          <h4>6. Unsere Auftritte in sozialen Medien</h4>
+          <p><strong>Allgemeines</strong></p>
+          <p>Wir unterhalten Profile bei Instagram und LinkedIn, um über unsere Leistungen zu informieren und mit Interessenten und Kunden in Kontakt zu treten. Wenn Sie diese Profile besuchen oder mit ihnen interagieren (z. B. durch Liken, Kommentieren, Folgen oder Nachrichten), verarbeiten die Betreiber der Plattformen Ihre personenbezogenen Daten. Dazu können insbesondere IP-Adresse, Geräte- und Browserinformationen, Ihr Nutzungsverhalten und – wenn Sie dort angemeldet sind – Ihre Profildaten gehören. Die Betreiber nutzen diese Daten nach eigenen Angaben auch zu Werbe- und Marktforschungszwecken und setzen hierfür Cookies oder ähnliche Technologien ein. Auf diese Verarbeitung haben wir keinen Einfluss. Eine Übermittlung in die USA und andere Drittstaaten ist dabei möglich.</p>
+          <p><strong>Instagram</strong></p>
+          <p>Anbieter ist die Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Für die statistische Auswertung unseres Profils (Insights) sind wir gemeinsam mit Meta verantwortlich (Art. 26 DSGVO). Die Einzelheiten regelt die von Meta bereitgestellte <a href="https://www.facebook.com/legal/terms/page_controller_addendum" target="_blank" rel="noopener">Vereinbarung über die gemeinsame Verantwortlichkeit</a>. Danach übernimmt Meta die vorrangige Verantwortung für die Verarbeitung der Insights-Daten und für die Erfüllung Ihrer Betroffenenrechte. Weitere Informationen: <a href="https://privacycenter.instagram.com/policy/" target="_blank" rel="noopener">Datenschutzrichtlinie von Instagram</a>.</p>
+          <p><strong>LinkedIn</strong></p>
+          <p>Anbieter ist die LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Irland. Für die statistische Auswertung unserer Seite (Page Insights) sind wir gemeinsam mit LinkedIn verantwortlich (Art. 26 DSGVO). Die Einzelheiten regelt die <a href="https://legal.linkedin.com/pages-joint-controller-addendum" target="_blank" rel="noopener">Vereinbarung über die gemeinsame Verantwortlichkeit von LinkedIn</a>. Weitere Informationen: <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener">Datenschutzrichtlinie von LinkedIn</a>.</p>
+          <p><strong>Rechtsgrundlage und Ihre Rechte</strong></p>
+          <p>Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einer zeitgemäßen Außendarstellung und an der Kommunikation mit Interessenten und Kunden (Art. 6 Abs. 1 lit. f DSGVO). Soweit der jeweilige Betreiber Sie um eine Einwilligung bittet (z. B. für Cookies), ist Rechtsgrundlage Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Nachrichten, die Sie uns über die Plattformen senden, verarbeiten wir zur Bearbeitung Ihres Anliegens (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Ihre Rechte (siehe Abschnitt 3) können Sie sowohl uns als auch dem jeweiligen Betreiber gegenüber geltend machen. Da nur die Betreiber vollständigen Zugriff auf die Nutzerdaten haben, wenden Sie sich am wirksamsten direkt an sie; wir unterstützen Sie dabei gerne.</p>
+
+          <h4>7. Einsatz von Künstlicher Intelligenz (Claude)</h4>
+          <p><strong>Zweck und Anbieter</strong></p>
+          <p>Zur Unterstützung unserer Büro- und Assistenzleistungen setzen wir den KI-Assistenten Claude ein, z. B. für Entwürfe von E-Mails, Angeboten und Texten, für Auswertungen und Tabellen, zur Strukturierung von Informationen und zur Erstellung von Bildern und Renderings. Anbieter ist die Anthropic Ireland, Limited, Dublin, Irland. Wir nutzen ausschließlich einen geschäftlichen Tarif (Claude Team) zu den gewerblichen Nutzungsbedingungen von Anthropic (<a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Commercial Terms of Service</a>), nicht die Angebote für Privatnutzer.</p>
+          <p><strong>Verarbeitete Daten und Datensparsamkeit</strong></p>
+          <p>Verarbeitet werden die Inhalte, die wir eingeben oder für Claude freigeben. Das können z. B. Inhalte Ihrer Anfrage, Korrespondenz, Kontakt- und Vertragsdaten sowie Inhalte von Dokumenten und Tabellen sein. Wir geben nur die Daten ein, die für den jeweiligen Zweck erforderlich sind, und anonymisieren oder pseudonymisieren sie, wo dies möglich ist. Besondere Kategorien personenbezogener Daten (Art. 9 DSGVO, z. B. Gesundheitsdaten), Zugangsdaten sowie Bank- und Zahlungsdaten geben wir nicht in Claude ein.</p>
+          <p><strong>Auftragsverarbeitung und kein Training</strong></p>
+          <p>Anthropic verarbeitet die Daten als unser Auftragsverarbeiter. Der Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO (<a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener">Data Processing Addendum</a>) einschließlich der EU-Standardvertragsklauseln ist Bestandteil der gewerblichen Nutzungsbedingungen. Eingaben und Ergebnisse aus geschäftlichen Tarifen verwendet Anthropic nicht zum Training seiner KI-Modelle. Eine Ausnahme bildet nur aktiv abgegebenes Feedback (Bewertung einer Antwort); diese Funktion haben wir für unser Konto deaktiviert.</p>
+          <p><strong>Speicherdauer</strong></p>
+          <p>Im Tarif Claude Team bleiben Chatverläufe, Projekte und gespeicherte Erinnerungen (Memory) in unserem Konto gespeichert, bis wir sie löschen; eine automatische Löschfrist gibt es in diesem Tarif nicht. Chats mit personenbezogenen Daten löschen wir, sobald das Ergebnis gesichert ist. Kundenprojekte bewahren wir für die Dauer der Geschäftsbeziehung auf und löschen sie nach deren Ende, soweit keine gesetzlichen Aufbewahrungspflichten bestehen. Gelöschte Inhalte entfernt Anthropic innerhalb von 30 Tagen aus seinen Systemen. Länger speichert Anthropic Daten nur, soweit dies gesetzlich vorgeschrieben ist oder Inhalte durch die automatische Missbrauchserkennung als Verstoß gegen die Nutzungsrichtlinien markiert wurden (in diesem Fall bis zu zwei Jahre).</p>
+          <p><strong>Unterauftragsverarbeiter und Übermittlung in Drittländer</strong></p>
+          <p>Anthropic speichert die Daten aus seinen geschäftlichen Produkten in den USA. Verarbeitet werden können sie in ausgewählten Ländern in den USA, Europa, Asien und Australien. Eine Speicherung ausschließlich in der EU bietet Anthropic nicht an. Für die Cloud-Infrastruktur setzt Anthropic Unterauftragsverarbeiter ein, u. a. Google Cloud Platform, Amazon Web Services und Microsoft Azure; die aktuelle Liste veröffentlicht Anthropic unter <a href="https://www.anthropic.com/subprocessors" target="_blank" rel="noopener">anthropic.com/subprocessors</a>. Anthropic ist nicht unter dem EU-US Data Privacy Framework zertifiziert. Die Übermittlung in die USA und andere Drittländer wird daher auf die EU-Standardvertragsklauseln nach Art. 46 Abs. 2 lit. c DSGVO gestützt, die Bestandteil des Vertrags zur Auftragsverarbeitung sind. Wir weisen darauf hin, dass US-Behörden nach US-Recht unter Umständen Zugriff auf diese Daten verlangen können. Auch deshalb geben wir nur die erforderlichen Daten ein und pseudonymisieren sie, wo möglich.</p>
+          <p><strong>Verknüpfung mit Microsoft 365 (E-Mail, Kalender, Excel)</strong></p>
+          <p>Wir haben Claude über eine Schnittstelle (Konnektor) mit unserem geschäftlichen Microsoft-365-Konto verbunden. Claude kann dadurch auf unsere Anweisung im Einzelfall E-Mails in Outlook, Kalendereinträge und Dateien in OneDrive bzw. SharePoint (z. B. Excel-Tabellen) lesen und durchsuchen sowie Entwürfe erstellen. Ein automatischer Zugriff ohne unsere Veranlassung findet nicht statt. Die für die jeweilige Aufgabe benötigten Inhalte werden dabei an Anthropic übermittelt und dort wie oben beschrieben verarbeitet. E-Mails werden erst nach unserer Prüfung versendet. Die erteilten Berechtigungen beschränken wir auf das Erforderliche und können sie jederzeit widerrufen.</p>
+          <p>Soweit wir Claude direkt in Excel nutzen (Add-in „Claude für Excel“), werden die Inhalte der jeweils geöffneten Tabelle an Anthropic übermittelt; es gelten dieselben Regeln wie oben. KI-Funktionen von Microsoft selbst (Microsoft Copilot), die im Hintergrund ebenfalls Modelle von Anthropic nutzen können, verwenden wir nur, soweit sie in unserem Microsoft-365-Konto freigeschaltet sind; für sie gilt der Vertrag zur Auftragsverarbeitung mit Microsoft.</p>
+          <p><strong>Keine automatisierten Entscheidungen; Kennzeichnung</strong></p>
+          <p>Alle Ergebnisse von Claude werden von uns geprüft, bevor wir sie verwenden. Eine ausschließlich automatisierte Entscheidung im Sinne von Art. 22 DSGVO findet nicht statt. Mit KI erstellte Bilder und Renderings kennzeichnen wir als solche.</p>
+          <p><strong>Rechtsgrundlage</strong></p>
+          <p>Soweit der Einsatz von Claude der Bearbeitung Ihrer Anfrage oder der Durchführung eines Auftrags dient, ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO. Im Übrigen beruht er auf unserem berechtigten Interesse an einer effizienten, qualitativ hochwertigen Bearbeitung (Art. 6 Abs. 1 lit. f DSGVO). Verarbeiten wir Daten im Auftrag unserer Kunden, gilt Abschnitt 8. Weitere Informationen: <a href="https://privacy.claude.com" target="_blank" rel="noopener">Datenschutzhinweise von Anthropic</a>.</p>
+
+          <h4>8. Verarbeitung im Auftrag unserer Kunden</h4>
+          <p>Soweit wir für unsere Geschäftskunden personenbezogene Daten verarbeiten (z. B. Kundenlisten, Korrespondenz oder Tabellen mit Daten Dritter), handeln wir als Auftragsverarbeiter nach Art. 28 DSGVO. Verantwortlich für diese Daten ist der jeweilige Kunde. Wir verarbeiten sie ausschließlich nach dessen Weisung und auf Grundlage eines Vertrags zur Auftragsverarbeitung. Unterauftragsverarbeiter (insbesondere Microsoft und Anthropic) setzen wir nur nach Maßgabe dieses Vertrags ein. Betroffene Personen wenden sich für die Ausübung ihrer Rechte bitte an den jeweiligen Kunden; wir unterstützen ihn dabei.</p>
+
+          <h4>9. Übersicht der eingesetzten Dienste</h4>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th>Dienst</th><th>Anbieter</th><th>Zweck</th><th>Drittlandübermittlung und Absicherung</th></tr></thead>
+            <tbody>
+              <tr><td>GitHub Pages</td><td>GitHub, Inc., USA</td><td>Hosting der Website</td><td>USA möglich; Standardvertragsklauseln</td></tr>
+              <tr><td>GoDaddy</td><td>GoDaddy Operating Company, LLC, USA</td><td>Verwaltung der Domain vediona.de</td><td>USA möglich; Standardvertragsklauseln</td></tr>
+              <tr><td>Microsoft 365</td><td>Microsoft Ireland Operations Limited, Irland</td><td>E-Mail, Kalender, Dateiablage, Excel</td><td>USA möglich; Auftragsverarbeitungsvertrag, Standardvertragsklauseln, EU-US Data Privacy Framework</td></tr>
+              <tr><td>Claude (Team)</td><td>Anthropic Ireland, Limited, Irland</td><td>KI-Assistenz für Texte, Tabellen, Auswertungen, Bilder</td><td>Speicherung in den USA; Auftragsverarbeitungsvertrag mit Standardvertragsklauseln (keine Zertifizierung unter dem EU-US Data Privacy Framework)</td></tr>
+              <tr><td>Instagram</td><td>Meta Platforms Ireland Limited, Irland</td><td>Unternehmensprofil</td><td>USA möglich; gemeinsame Verantwortlichkeit nach Art. 26 DSGVO für Insights</td></tr>
+              <tr><td>LinkedIn</td><td>LinkedIn Ireland Unlimited Company, Irland</td><td>Unternehmensprofil</td><td>USA möglich; gemeinsame Verantwortlichkeit nach Art. 26 DSGVO für Page Insights</td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h4>10. Schriftarten</h4>
+          <p>Diese Website lädt keine Schriftarten von externen Servern (z. B. Google Fonts). Es werden ausschließlich Schriftarten verwendet, die auf Ihrem Endgerät bereits vorhanden sind.</p>
+
+          <p>Stand: November 2026<br>Quelle: <a href="https://www.e-recht24.de" target="_blank" rel="noopener">eRecht24</a>, ergänzt für VEDIONA</p>
+        </div>
+          <a class="back" href="#start">← Zurück zur Startseite</a>
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 VEDIONA, Lippstadt</span>
+    <!-- ✎ Social Media: Links durch die eigenen Profil-Adressen ersetzen -->
+    <nav class="social" aria-label="Social Media">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
     <nav aria-label="Rechtliches">
       <a href="#impressum">Impressum</a>
       <a href="#datenschutz">Datenschutz</a>
@@ -608,30 +1040,78 @@ mark.todo {
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Copy e-mail */
-  var btn = document.getElementById('copy-mail');
-  btn.addEventListener('click', function () {
-    var done = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = 'Adresse kopieren'; }, 2200); };
-    try {
-      navigator.clipboard.writeText('diana@vediona.de').then(function () { done('Kopiert'); }, function () { done('Bitte manuell kopieren'); });
-    } catch (e) { done('Bitte manuell kopieren'); }
-  });
+  /* ---------- Reiter (Dienstleistungen) ---------- */
+  var tablist = document.getElementById('tabs');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabs = [];
+  function buildTabs() {
+    tablist.innerHTML = '';
+    tabs = panels.map(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab';
+      b.setAttribute('role', 'tab');
+      b.id = 'tab-' + p.id;
+      b.setAttribute('aria-controls', p.id);
+      b.textContent = p.querySelector('.tab-name').textContent;
+      p.setAttribute('aria-labelledby', b.id);
+      b.addEventListener('click', function () { show(i, true); });
+      b.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % panels.length;
+        if (e.key === 'ArrowLeft') n = (i - 1 + panels.length) % panels.length;
+        if (n !== null) { e.preventDefault(); show(n, true); tabs[n].focus(); }
+      });
+      tablist.appendChild(b);
+      return b;
+    });
+  }
+  function show(i, updateHash) {
+    panels.forEach(function (p, k) {
+      p.hidden = k !== i;
+      tabs[k].setAttribute('aria-selected', k === i ? 'true' : 'false');
+      tabs[k].tabIndex = k === i ? 0 : -1;
+    });
+    if (updateHash && history.replaceState) history.replaceState(null, '', '#' + panels[i].id);
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  function fromHash() {
+    var id = location.hash.slice(1);
+    var i = panels.findIndex(function (p) { return p.id === id; });
+    if (i >= 0) {
+      show(i, false);
+      document.getElementById('dienstleistungen').scrollIntoView();
+      return true;
+    }
+    return false;
+  }
+  buildTabs();
+  if (!fromHash()) show(0, false);
+  window.addEventListener('hashchange', fromHash);
 
-  /* Header logo appears once the big logo has scrolled away */
+  /* ---------- E-Mail kopieren ---------- */
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      if (!contactForm.getAttribute('action')) {
+        e.preventDefault();
+        document.getElementById('form-status').textContent = 'Vorschau: Das Formular wird vor dem Start mit einem Formulardienst verbunden.';
+      }
+    });
+  }
+
+  /* ---------- Logo im Kopf erst nach dem großen Logo ---------- */
   var brand = document.getElementById('brand');
   var heroLogo = document.querySelector('.hero-logo');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      brand.classList.toggle('is-hidden', entries[0].isIntersecting);
-    }).observe(heroLogo);
+    new IntersectionObserver(function (entries) { brand.classList.toggle('is-hidden', entries[0].isIntersecting); }).observe(heroLogo);
   }
 
-  /* Glowing network behind the hero, echoing the logo's mark */
+  /* ---------- Leuchtendes Netzwerk im Hintergrund ---------- */
   var hero = document.getElementById('hero');
   var canvas = document.getElementById('network');
   var ctx = canvas.getContext('2d');
-  var nodes = [], w = 0, h = 0, dpr = 1, running = false, visible = true;
-  var LINK = 150;
+  var nodes = [], w = 0, h = 0, dpr = 1, running = false, visible = true, LINK = 150;
   function setup() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = hero.clientWidth; h = hero.clientHeight;
@@ -639,79 +1119,117 @@ mark.todo {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var count = Math.max(22, Math.min(70, Math.round(w * h / 20000)));
     nodes = [];
-    for (var i = 0; i < count; i++) {
-      nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: 1 + Math.random() * 1.4 });
-    }
+    for (var i = 0; i < count; i++) nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: 1 + Math.random() * 1.4 });
   }
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    for (var i = 0; i < nodes.length; i++) {
-      for (var j = i + 1; j < nodes.length; j++) {
-        var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-        var d = Math.sqrt(dx * dx + dy * dy);
-        if (d < LINK) {
-          ctx.strokeStyle = 'rgba(201,129,82,' + (0.45 * (1 - d / LINK)).toFixed(3) + ')';
-          ctx.lineWidth = 0.8;
-          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
-        }
+    for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+      var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < LINK) {
+        ctx.strokeStyle = 'rgba(201,129,82,' + (0.45 * (1 - d / LINK)).toFixed(3) + ')';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
       }
     }
-    ctx.shadowColor = 'rgba(242,217,180,.9)';
-    ctx.shadowBlur = 10;
-    ctx.fillStyle = '#FBF1E2';
-    for (var k = 0; k < nodes.length; k++) {
-      ctx.beginPath(); ctx.arc(nodes[k].x, nodes[k].y, nodes[k].r, 0, Math.PI * 2); ctx.fill();
-    }
+    ctx.shadowColor = 'rgba(242,217,180,.9)'; ctx.shadowBlur = 10; ctx.fillStyle = '#FBF1E2';
+    for (var k = 0; k < nodes.length; k++) { ctx.beginPath(); ctx.arc(nodes[k].x, nodes[k].y, nodes[k].r, 0, Math.PI * 2); ctx.fill(); }
     ctx.shadowBlur = 0;
   }
   function tick() {
     if (!running) return;
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
+    nodes.forEach(function (n) {
       n.x += n.vx; n.y += n.vy;
       if (n.x < -20) n.x = w + 20; if (n.x > w + 20) n.x = -20;
       if (n.y < -20) n.y = h + 20; if (n.y > h + 20) n.y = -20;
-    }
-    draw();
-    requestAnimationFrame(tick);
+    });
+    draw(); requestAnimationFrame(tick);
   }
   function start() { if (!running && !reduce && visible) { running = true; requestAnimationFrame(tick); } }
   setup(); draw(); start();
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { setup(); draw(); }, 150); });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
-      if (visible) start(); else running = false;
-    }).observe(hero);
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; if (visible) start(); else running = false; }).observe(hero);
   }
 
-  /* Example sheet: open tasks get done one by one */
-  if (reduce) return;
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.sheet tbody tr:not(.head)'));
-  var ref = document.getElementById('cellref');
-  var idx = rows.findIndex(function (r) { return r.querySelector('.chip').dataset.state !== 'done'; });
-  function step() {
-    if (idx < 0 || idx >= rows.length) return;
-    var r = rows[idx];
-    rows.forEach(function (x) { x.classList.remove('sel'); });
-    r.classList.add('sel');
-    ref.textContent = 'C' + (idx + 2);
-    setTimeout(function () {
-      var chip = r.querySelector('.chip');
-      chip.dataset.state = 'done';
-      chip.textContent = 'erledigt';
-      idx++;
-      if (idx < rows.length) setTimeout(step, 600);
-    }, 1100);
+  /* ---------- Bearbeitungsmodus: Adresse mit #bearbeiten öffnen ---------- */
+  var EDITABLE = 'main h1, main h2, main h3, main h4, main p, main li, main td, main th, main figcaption, main .eyebrow, main .btn, main .nav a, header .nav a, main .s-big, main .s-small, main .s-h, main .kpis b, main .kpis span, main .s-labels span, main .site-nav b, main .site-nav span, main .site-hero b, main .site-hero em, main .browser-bar span, main .mail-list strong, main .mail-list span, main .tpl > span, main .cal .ev, main .post b, main .post span, main .news > span, main .flow div, main .prompt span, main .folders div, main .formula, footer span, footer a';
+  var changed = false;
+  function startEditing() {
+    if (document.body.classList.contains('editing')) return;
+    document.body.classList.add('editing');
+    Array.prototype.forEach.call(document.querySelectorAll(EDITABLE), function (el) {
+      if (el.closest('[contenteditable="true"]')) return;
+      el.setAttribute('contenteditable', 'true');
+      el.setAttribute('spellcheck', 'true');
+    });
+    // Links und Knöpfe im Bearbeitungsmodus nicht auslösen (außer Reiter)
+    document.addEventListener('click', blockLinks, true);
+    document.addEventListener('input', function (e) {
+      changed = true;
+      var p = e.target.closest && e.target.closest('.panel');
+      if (p && e.target.classList.contains('tab-name')) document.getElementById('tab-' + p.id).textContent = e.target.textContent;
+    });
+    panels.forEach(function (p) { p.hidden = false; });
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+
+    var bar = document.createElement('div');
+    bar.className = 'edit-bar';
+    bar.id = 'edit-bar';
+    bar.innerHTML = '<span>Bearbeitungsmodus: In einen Text klicken und ändern. Alle Reiter sind aufgeklappt.</span><button type="button" class="primary" id="edit-save">Speichern</button><button type="button" id="edit-exit">Beenden</button>';
+    document.body.appendChild(bar);
+    document.getElementById('edit-save').addEventListener('click', save);
+    document.getElementById('edit-exit').addEventListener('click', function () {
+      if (changed && !confirm('Nicht gespeicherte Änderungen gehen verloren. Trotzdem beenden?')) return;
+      changed = false;
+      location.href = location.pathname;
+    });
+    window.addEventListener('beforeunload', function (e) { if (changed) { e.preventDefault(); e.returnValue = ''; } });
   }
-  var sheet = document.querySelector('.sheet');
-  if ('IntersectionObserver' in window) {
-    var so = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { so.disconnect(); setTimeout(step, 900); }
-    }, { threshold: .5 });
-    so.observe(sheet);
-  } else { setTimeout(step, 1400); }
+  function blockLinks(e) {
+    if (e.target.closest('.edit-bar') || (e.target.hasAttribute && e.target.hasAttribute('download'))) return;
+    var a = e.target.closest('a, button');
+    if (a && !a.classList.contains('tab')) e.preventDefault();
+  }
+  function save() {
+    var clone = document.documentElement.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('[contenteditable]'), function (el) { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); });
+    var bar = clone.querySelector('#edit-bar'); if (bar) bar.remove();
+    clone.querySelector('body').classList.remove('editing');
+    if (!clone.querySelector('body').className) clone.querySelector('body').removeAttribute('class');
+    clone.querySelector('#tabs').innerHTML = '';
+    Array.prototype.forEach.call(clone.querySelectorAll('.panel'), function (p) { p.removeAttribute('hidden'); p.removeAttribute('aria-labelledby'); });
+    Array.prototype.forEach.call(clone.querySelectorAll('.no-img'), function (f) { f.classList.remove('no-img'); });
+    var b = clone.querySelector('#brand'); if (b) b.classList.remove('is-hidden');
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'index.html';
+    document.body.appendChild(link); link.click(); link.remove();
+    changed = false;
+    alert('Gespeichert! Die neue Datei „index.html“ liegt in Ihrem Download-Ordner. Ersetzen Sie damit die alte index.html im Website-Ordner.');
+  }
+  if (/bearbeiten/i.test(location.hash) || /bearbeiten/i.test(location.search)) startEditing();
+  window.addEventListener('hashchange', function () { if (/bearbeiten/i.test(location.hash)) startEditing(); });
+})();
+</script>
+
+<script>
+(function () {
+  var main = document.getElementById('start');
+  var pages = ['impressum', 'datenschutz'];
+  function route() {
+    var id = location.hash.slice(1);
+    var legal = pages.indexOf(id) >= 0;
+    main.hidden = legal;
+    pages.forEach(function (p) { document.getElementById(p).hidden = (p !== id); });
+    if (legal) { window.scrollTo(0, 0); return; }
+    var t = id && document.getElementById(id);
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener('hashchange', route);
+  route();
 })();
 </script>
 </body>
