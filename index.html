@@ -7,23 +7,6 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="VEDIONA ist Ihre digitale Assistenz aus Lippstadt: Excel, PowerPoint, Websites, E-Mail-Organisation, fotorealistische Renderings, Social Media und Werbemittel mit Microsoft 365.">
-<!--
-  ============================================================
-  VEDIONA Website – Vorlage
-  ------------------------------------------------------------
-  TEXTE ÄNDERN – zwei Wege:
-  1) Einfach: Datei im Browser öffnen und am Ende der Adresse
-     #bearbeiten anhängen (z. B. .../index.html#bearbeiten).
-     Alle Unterseiten werden dann untereinander angezeigt.
-     Dann in jeden Text klicken, ändern und „Speichern“ drücken.
-  2) Im Texteditor: Nach den Markierungen  ✎  suchen.
-     Nur den Text zwischen den spitzen Klammern ändern, z. B.
-     <p>Dieser Text darf geändert werden</p>
-
-  BILDER: Eigene Renderings in den Ordner „bilder“ legen und
-  rendering-1.jpg bis rendering-4.jpg nennen.
-  ============================================================
--->
 <style>
 :root {
   --black: #020202;
@@ -718,13 +701,6 @@ mark.todo { background: var(--todo); color: var(--todo-ink); padding: 0 .3em; bo
 .site-footer .social a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--copper); border-radius: 999px; color: var(--copper); }
 .site-footer .social a:hover { background: var(--copper); color: var(--black); }
 
-/* ---------- Bearbeitungsmodus ---------- */
-.edit-bar { position: fixed; z-index: 100; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 24px); padding: 10px 14px 10px 20px; background: #F4D47C; color: #2A1D05; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.45); font-size: .95rem; }
-.edit-bar button { font: inherit; font-weight: 500; border-radius: 999px; padding: 6px 16px; cursor: pointer; border: 1px solid #2A1D05; background: transparent; color: #2A1D05; }
-.edit-bar button.primary { background: #2A1D05; color: #F4D47C; }
-body.editing [contenteditable="true"] { outline: 1px dashed rgba(244, 212, 124, .55); outline-offset: 2px; border-radius: 2px; cursor: text; }
-body.editing [contenteditable="true"]:hover, body.editing [contenteditable="true"]:focus { outline: 2px solid #F4D47C; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .panel-intro, .contact-grid, .legal-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -841,9 +817,6 @@ body.menu-open { overflow: hidden; }
 .fl-offer small { font-size: 1.6cqw; letter-spacing: 0; text-transform: none; color: #E8DDF5; font-weight: 400; }
 .fl-foot { background: var(--ct); color: var(--c2); font-size: 2cqw; padding: 1.6cqw 3.6cqw; }
 
-/* Bearbeitungsmodus: alle Seiten sichtbar */
-body.editing [data-page] { display: block !important; }
-body.editing .back-btn, body.editing .menu { display: none !important; }
 
 </style>
 </head>
@@ -1902,7 +1875,6 @@ body.editing .back-btn, body.editing .menu { display: none !important; }
   });
 
   function route() {
-    if (document.body.classList.contains('editing')) return;
     var h = location.hash.slice(1);
     if (ids.indexOf(h) < 0) h = 'start';
     if (cur !== null && cur !== h && !goingBack) stack.push(cur);
@@ -1978,62 +1950,6 @@ body.editing .back-btn, body.editing .menu { display: none !important; }
 
   route();
 
-  /* ---------- Bearbeitungsmodus: Adresse mit #bearbeiten öffnen ---------- */
-  var EDITABLE = 'main h1, main h2, main h3, main h4, main p, main li, main td, main th, main figcaption, main .eyebrow, main .btn, main .formula, footer span, footer a, .head-cta, .mi';
-  var changed = false;
-  function startEditing() {
-    if (document.body.classList.contains('editing')) return;
-    document.body.classList.add('editing');
-    setMenu(false);
-    pagesEl.forEach(function (x) { x.hidden = false; });
-    Array.prototype.forEach.call(document.querySelectorAll(EDITABLE), function (el) {
-      if (el.closest('[contenteditable="true"]')) return;
-      el.setAttribute('contenteditable', 'true');
-      el.setAttribute('spellcheck', 'true');
-    });
-    document.addEventListener('click', blockLinks, true);
-    document.addEventListener('input', function () { changed = true; });
-    var bar = document.createElement('div');
-    bar.className = 'edit-bar';
-    bar.id = 'edit-bar';
-    bar.innerHTML = '<span>Bearbeitungsmodus: In einen Text klicken und ändern. Alle Seiten sind untereinander sichtbar.</span><button type="button" class="primary" id="edit-save">Speichern</button><button type="button" id="edit-exit">Beenden</button>';
-    document.body.appendChild(bar);
-    document.getElementById('edit-save').addEventListener('click', save);
-    document.getElementById('edit-exit').addEventListener('click', function () {
-      if (changed && !confirm('Nicht gespeicherte Änderungen gehen verloren. Trotzdem beenden?')) return;
-      changed = false;
-      location.href = location.pathname;
-    });
-    window.addEventListener('beforeunload', function (e) { if (changed) { e.preventDefault(); e.returnValue = ''; } });
-  }
-  function blockLinks(e) {
-    if (e.target.closest('.edit-bar') || (e.target.hasAttribute && e.target.hasAttribute('download'))) return;
-    var a = e.target.closest('a, button');
-    if (a) e.preventDefault();
-  }
-  function save() {
-    var clone = document.documentElement.cloneNode(true);
-    Array.prototype.forEach.call(clone.querySelectorAll('[contenteditable]'), function (el) { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); });
-    var bar = clone.querySelector('#edit-bar'); if (bar) bar.remove();
-    var body = clone.querySelector('body');
-    body.classList.remove('editing'); body.classList.remove('menu-open');
-    if (!body.className) body.removeAttribute('class');
-    Array.prototype.forEach.call(clone.querySelectorAll('[data-page]'), function (p) { if (p.getAttribute('data-page') === 'start') p.removeAttribute('hidden'); else p.setAttribute('hidden', ''); });
-    Array.prototype.forEach.call(clone.querySelectorAll('.mi.on'), function (m) { m.classList.remove('on'); });
-    clone.querySelector('#menu').setAttribute('hidden', '');
-    clone.querySelector('#backbtn').setAttribute('hidden', '');
-    var b = clone.querySelector('#brand'); if (b) b.classList.remove('is-hidden');
-    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
-    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    var link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'index.html';
-    document.body.appendChild(link); link.click(); link.remove();
-    changed = false;
-    alert('Gespeichert! Die neue Datei „index.html“ liegt in Ihrem Download-Ordner. Ersetzen Sie damit die alte index.html im Website-Ordner.');
-  }
-  if (/bearbeiten/i.test(location.hash) || /bearbeiten/i.test(location.search)) startEditing();
-  window.addEventListener('hashchange', function () { if (/bearbeiten/i.test(location.hash)) startEditing(); });
 })();
 </script>
 </body>
