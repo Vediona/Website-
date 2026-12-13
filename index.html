@@ -500,6 +500,7 @@ mark.todo { background: var(--todo); color: var(--todo-ink); padding: 0 .3em; bo
 .rp-text h4 { font-size: 1.35rem; font-weight: 300; }
 .rp-text p { color: var(--s-muted); }
 .rp-text .checklist { font-size: .97rem; }
+.rp-soon { color: var(--s-accent); font-size: .95rem; letter-spacing: .02em; }
 .rp-badge { justify-self: start; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--s-accent-ink); background: var(--s-accent); border-radius: 99px; padding: 3px 12px; font-weight: 500; }
 .sites-head { margin-top: 12px; }
 @media (max-width: 900px) { .ref-project { grid-template-columns: 1fr; gap: 26px; padding: 18px; } }
@@ -1165,13 +1166,13 @@ body.menu-open { overflow: hidden; }
         <!-- ✎ Referenzprojekt: echte Website -->
         <div class="examples-head"><h4>Referenzprojekt</h4><p>Eine echte Website, von mir gestaltet</p></div>
         <article class="ref-project">
-          <a class="rp-shots" href="https://claude.ai/artifact/TeR9twsJpPnhuBLduazL4V" target="_blank" rel="noopener" aria-label="Website von Toni's Mietbar 68 ansehen (öffnet in neuem Tab)">
+          <div class="rp-shots">
             <div class="rp-browser">
               <div class="wb-bar"><i></i><i></i><i></i><span>tonismietbar.de</span></div>
               <img src="referenzen/mietbar-desktop.jpg" alt="Startseite der Website von Toni's Mietbar 68 in der Desktop-Ansicht" width="1600" height="1000" loading="lazy">
             </div>
             <div class="rp-phone"><img src="referenzen/mietbar-handy.jpg" alt="Website von Toni's Mietbar 68 in der Handy-Ansicht" width="585" height="1170" loading="lazy"></div>
-          </a>
+          </div>
           <div class="rp-text">
             <span class="rp-badge">Echtes Projekt</span>
             <h4>Toni's Mietbar 68, Lippstadt</h4>
@@ -1182,7 +1183,7 @@ body.menu-open { overflow: hidden; }
               <li>Veranstaltungen, Galerie und Anfrageformular</li>
               <li>Optimiert für Handy und Desktop</li>
             </ul>
-            <div class="actions"><a class="btn" href="https://claude.ai/artifact/TeR9twsJpPnhuBLduazL4V" target="_blank" rel="noopener">Website ansehen</a></div>
+            <p class="rp-soon">Website in Kürze online unter tonismietbar.de</p>
           </div>
         </article>
 
