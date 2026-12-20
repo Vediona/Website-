@@ -898,6 +898,11 @@ body.menu-open { overflow: hidden; }
 .pill-nav a { color: var(--s-muted); border: 1px solid var(--s-line); border-radius: 999px; padding: 6px 14px; font-size: .93rem; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .pill-nav a:hover { color: var(--s-ink); border-color: var(--s-accent); }
 .pill-nav a[aria-current="page"] { background: var(--s-accent); border-color: var(--s-accent); color: var(--s-accent-ink); font-weight: 500; }
+.intro-me { padding-block: 56px; }
+.intro-me .wrap { display: grid; gap: 12px; justify-items: center; text-align: center; max-width: 640px; }
+.intro-me h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.intro-me p { color: var(--s-muted); }
+.intro-me .actions { margin-top: 8px; }
 .quick { padding-block: 44px 56px; }
 .quick .wrap { display: grid; gap: 14px; justify-items: center; text-align: center; }
 .quick .pill-nav { justify-content: center; gap: 10px; max-width: 760px; }
@@ -946,6 +951,11 @@ body.menu-open { overflow: hidden; }
 .fl-foot { background: var(--ct); color: var(--c2); font-size: 2cqw; padding: 1.6cqw 3.6cqw; }
 
 
+
+/* ---------- Sanftes Einblenden beim Scrollen ---------- */
+.js-reveal .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js-reveal .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js-reveal .rv { opacity: 1; transform: none; transition: none; } }
 </style>
 </head>
 <body>
@@ -970,13 +980,13 @@ body.menu-open { overflow: hidden; }
     <!-- ✎ Menüpunkte -->
     <a href="#start" class="mi" data-p="start">Start</a>
     <a href="#dienstleistungen" class="mi" data-p="dienstleistungen">Dienstleistungen</a>
-      <a href="#excel" class="mi sub" data-p="excel">Excel</a>
-      <a href="#powerpoint" class="mi sub" data-p="powerpoint">PowerPoint</a>
       <a href="#websites" class="mi sub" data-p="websites">Websites</a>
-      <a href="#email" class="mi sub" data-p="email">E-Mail</a>
       <a href="#renderings" class="mi sub" data-p="renderings">Renderings</a>
       <a href="#social-media" class="mi sub" data-p="social-media">Social Media</a>
       <a href="#werbemittel" class="mi sub" data-p="werbemittel">Werbemittel</a>
+      <a href="#email" class="mi sub" data-p="email">E-Mail</a>
+      <a href="#excel" class="mi sub" data-p="excel">Excel</a>
+      <a href="#powerpoint" class="mi sub" data-p="powerpoint">PowerPoint</a>
     <a href="#ablauf" class="mi" data-p="ablauf">Ablauf</a>
     <a href="#ueber-mich" class="mi" data-p="ueber-mich">Über mich</a>
     <a href="#kontakt" class="mi" data-p="kontakt">Kontakt</a>
@@ -1025,14 +1035,23 @@ body.menu-open { overflow: hidden; }
     <div class="wrap">
       <span class="eyebrow">Wobei ich Sie unterstütze</span>
       <nav class="pill-nav" aria-label="Dienstleistungen">
-        <a href="#excel">Excel</a>
-        <a href="#powerpoint">PowerPoint</a>
         <a href="#websites">Websites</a>
-        <a href="#email">E-Mail</a>
         <a href="#renderings">Renderings</a>
         <a href="#social-media">Social Media</a>
         <a href="#werbemittel">Werbemittel</a>
+        <a href="#email">E-Mail</a>
+        <a href="#excel">Excel</a>
+        <a href="#powerpoint">PowerPoint</a>
       </nav>
+    </div>
+  </section>
+
+  <!-- ============ KURZ ÜBER MICH ============ -->
+  <section class="section tone-sand intro-me" aria-label="Über mich">
+    <div class="wrap">
+      <h2>Ihre Ansprechpartnerin bei VEDIONA</h2>
+      <p>Ich bin Diana und kümmere mich persönlich um Ihre Aufgaben, von der ersten Anfrage bis zum fertigen Ergebnis. So wissen Sie immer, wer für Sie da ist. Warum ich VEDIONA gegründet habe, erfahren Sie hier.</p>
+      <div class="actions"><a class="btn btn-quiet" href="#ueber-mich">Mehr über mich</a></div>
     </div>
   </section>
 </div>
@@ -1046,34 +1065,16 @@ body.menu-open { overflow: hidden; }
         <p>Wählen Sie einen Bereich. Alle Beispiele passe ich individuell an Ihr Unternehmen an.</p>
       </div>
       <div class="svc-grid">
-        <a class="svc" href="#excel">
-          <span class="eyebrow">Excel</span>
-          <h3>Tabellen, die mitdenken</h3>
-          <p>Ich erstelle übersichtliche Tabellen und Auswertungen, die Sie sofort nutzen können. Mit sauberen Formeln, klarer Struktur und Diagrammen statt Zahlenchaos.</p>
-          <span class="go">Beispiele ansehen →</span>
-        </a>
-        <a class="svc" href="#powerpoint">
-          <span class="eyebrow">PowerPoint</span>
-          <h3>Präsentationen, die überzeugen</h3>
-          <p>Aus Stichpunkten und Zahlen mache ich klare, gut aussehende Folien in Ihrem Firmendesign. Für Kundentermine, Messen, Schulungen oder interne Meetings.</p>
-          <span class="go">Beispiele ansehen →</span>
-        </a>
         <a class="svc" href="#websites">
           <span class="eyebrow">Websites</span>
           <h3>Ihre Website, wie Sie sie sich vorstellen</h3>
-          <p>Ich gestalte Websites für Unternehmen und Selbstständige, ganz nach Ihren Wünschen. Sie entscheiden, wie Ihre Website aussehen soll, und ich setze es um: von den Farben über den Aufbau bis zu den Inhalten.</p>
-          <span class="go">Beispiele ansehen →</span>
-        </a>
-        <a class="svc" href="#email">
-          <span class="eyebrow">E-Mail</span>
-          <h3>Ein Postfach, das Ordnung hält</h3>
-          <p>Ich sortiere und beantworte Ihre E-Mails. Damit Sie sich auf Ihre eigentliche Arbeit konzentrieren können.</p>
+          <p>Ich gestalte Websites für Unternehmen und Selbstständige und nehme Ihnen dabei die Arbeit ab. Ich entwickle eigene Entwürfe, stelle sie Ihnen vor und passe sie Schritt für Schritt gemeinsam mit Ihnen an, bis Farben, Aufbau und Inhalte zu Ihnen passen.</p>
           <span class="go">Beispiele ansehen →</span>
         </a>
         <a class="svc" href="#renderings">
           <span class="eyebrow">Renderings</span>
           <h3>Fotorealistische Renderings</h3>
-          <p>Ich erstelle realistische Bilder von Ihrem Unternehmen, von außen und innen: Fassade, Gastraum, Verkaufsfläche oder Büro. Ob Restaurant, Café, Laden oder Betrieb, ich setze Ihre bestehenden Räume hochwertig in Szene oder zeige sie neu eingerichtet und in einer anderen Gestaltung. Ideal für Ihre Website, Social Media, Werbung und Angebote.</p>
+          <p>Ich erstelle realistische Bilder von Ihrem Unternehmen, von außen und innen: Fassade, Gastraum, Verkaufsfläche oder Büro. Ob Restaurant, Café, Laden oder Betrieb, ich zeige Ihr Unternehmen so, wie es ist, nur von seiner besten Seite: mit schönem Licht, klaren Perspektiven und hochwertig in Szene gesetzt. Ideal für Ihre Website, Social Media, Werbung und Angebote.</p>
           <span class="go">Beispiele ansehen →</span>
         </a>
         <a class="svc" href="#social-media">
@@ -1086,6 +1087,24 @@ body.menu-open { overflow: hidden; }
           <span class="eyebrow">Werbemittel</span>
           <h3>Gestaltet und fertig gedruckt</h3>
           <p>Visitenkarten, Flyer, Speisekarten und mehr: Ich gestalte Ihre Drucksachen und liefere sie fertig gedruckt zu Ihnen. Ohne dass Sie sich selbst um die Druckerei kümmern müssen.</p>
+          <span class="go">Beispiele ansehen →</span>
+        </a>
+        <a class="svc" href="#email">
+          <span class="eyebrow">E-Mail</span>
+          <h3>Ein Postfach, das Ordnung hält</h3>
+          <p>Ich sortiere und beantworte Ihre E-Mails. Damit Sie sich auf Ihre eigentliche Arbeit konzentrieren können.</p>
+          <span class="go">Beispiele ansehen →</span>
+        </a>
+        <a class="svc" href="#excel">
+          <span class="eyebrow">Excel</span>
+          <h3>Tabellen, die mitdenken</h3>
+          <p>Ich erstelle übersichtliche Tabellen und Auswertungen, die Sie sofort nutzen können. Mit sauberen Formeln, klarer Struktur und Diagrammen statt Zahlenchaos.</p>
+          <span class="go">Beispiele ansehen →</span>
+        </a>
+        <a class="svc" href="#powerpoint">
+          <span class="eyebrow">PowerPoint</span>
+          <h3>Präsentationen, die überzeugen</h3>
+          <p>Aus Stichpunkten und Zahlen mache ich klare, gut aussehende Folien in Ihrem Firmendesign. Für Kundentermine, Messen, Schulungen oder interne Meetings.</p>
           <span class="go">Beispiele ansehen →</span>
         </a>
       </div>
@@ -1185,13 +1204,13 @@ body.menu-open { overflow: hidden; }
       <div class="more">
         <h4>Weitere Bereiche</h4>
         <nav class="pill-nav" aria-label="Weitere Dienstleistungen">
-        <a href="#excel" aria-current="page">Excel</a>
-        <a href="#powerpoint">PowerPoint</a>
         <a href="#websites">Websites</a>
-        <a href="#email">E-Mail</a>
         <a href="#renderings">Renderings</a>
         <a href="#social-media">Social Media</a>
         <a href="#werbemittel">Werbemittel</a>
+        <a href="#email">E-Mail</a>
+        <a href="#excel" aria-current="page">Excel</a>
+        <a href="#powerpoint">PowerPoint</a>
         </nav>
       </div>
     </div>
@@ -1281,13 +1300,13 @@ body.menu-open { overflow: hidden; }
       <div class="more">
         <h4>Weitere Bereiche</h4>
         <nav class="pill-nav" aria-label="Weitere Dienstleistungen">
-        <a href="#excel">Excel</a>
-        <a href="#powerpoint" aria-current="page">PowerPoint</a>
         <a href="#websites">Websites</a>
-        <a href="#email">E-Mail</a>
         <a href="#renderings">Renderings</a>
         <a href="#social-media">Social Media</a>
         <a href="#werbemittel">Werbemittel</a>
+        <a href="#email">E-Mail</a>
+        <a href="#excel">Excel</a>
+        <a href="#powerpoint" aria-current="page">PowerPoint</a>
         </nav>
       </div>
     </div>
@@ -1303,7 +1322,7 @@ body.menu-open { overflow: hidden; }
           <div class="panel-text">
             <span class="eyebrow tab-name">Websites</span>
             <h3>Ihre Website, wie Sie sie sich vorstellen</h3>
-            <p>Ich gestalte Websites für Unternehmen und Selbstständige, ganz nach Ihren Wünschen. Sie entscheiden, wie Ihre Website aussehen soll, und ich setze es um: von den Farben über den Aufbau bis zu den Inhalten.</p>
+            <p>Ich gestalte Websites für Unternehmen und Selbstständige und nehme Ihnen dabei die Arbeit ab. Ich entwickle eigene Entwürfe, stelle sie Ihnen vor und passe sie Schritt für Schritt gemeinsam mit Ihnen an, bis Farben, Aufbau und Inhalte zu Ihnen passen.</p>
           </div>
           <div class="panel-side">
             <ul class="checklist">
@@ -1406,13 +1425,13 @@ body.menu-open { overflow: hidden; }
       <div class="more">
         <h4>Weitere Bereiche</h4>
         <nav class="pill-nav" aria-label="Weitere Dienstleistungen">
-        <a href="#excel">Excel</a>
-        <a href="#powerpoint">PowerPoint</a>
         <a href="#websites" aria-current="page">Websites</a>
-        <a href="#email">E-Mail</a>
         <a href="#renderings">Renderings</a>
         <a href="#social-media">Social Media</a>
         <a href="#werbemittel">Werbemittel</a>
+        <a href="#email">E-Mail</a>
+        <a href="#excel">Excel</a>
+        <a href="#powerpoint">PowerPoint</a>
         </nav>
       </div>
     </div>
@@ -1486,13 +1505,13 @@ body.menu-open { overflow: hidden; }
       <div class="more">
         <h4>Weitere Bereiche</h4>
         <nav class="pill-nav" aria-label="Weitere Dienstleistungen">
-        <a href="#excel">Excel</a>
-        <a href="#powerpoint">PowerPoint</a>
         <a href="#websites">Websites</a>
-        <a href="#email" aria-current="page">E-Mail</a>
         <a href="#renderings">Renderings</a>
         <a href="#social-media">Social Media</a>
         <a href="#werbemittel">Werbemittel</a>
+        <a href="#email" aria-current="page">E-Mail</a>
+        <a href="#excel">Excel</a>
+        <a href="#powerpoint">PowerPoint</a>
         </nav>
       </div>
     </div>
@@ -1508,7 +1527,7 @@ body.menu-open { overflow: hidden; }
           <div class="panel-text">
             <span class="eyebrow tab-name">Renderings</span>
             <h3>Fotorealistische Renderings</h3>
-            <p>Ich erstelle realistische Bilder von Ihrem Unternehmen, von außen und innen: Fassade, Gastraum, Verkaufsfläche oder Büro. Ob Restaurant, Café, Laden oder Betrieb, ich setze Ihre bestehenden Räume hochwertig in Szene oder zeige sie neu eingerichtet und in einer anderen Gestaltung. Ideal für Ihre Website, Social Media, Werbung und Angebote.</p>
+            <p>Ich erstelle realistische Bilder von Ihrem Unternehmen, von außen und innen: Fassade, Gastraum, Verkaufsfläche oder Büro. Ob Restaurant, Café, Laden oder Betrieb, ich zeige Ihr Unternehmen so, wie es ist, nur von seiner besten Seite: mit schönem Licht, klaren Perspektiven und hochwertig in Szene gesetzt. Ideal für Ihre Website, Social Media, Werbung und Angebote.</p>
           </div>
           <div class="panel-side">
             <ul class="checklist">
@@ -1534,13 +1553,13 @@ body.menu-open { overflow: hidden; }
       <div class="more">
         <h4>Weitere Bereiche</h4>
         <nav class="pill-nav" aria-label="Weitere Dienstleistungen">
-        <a href="#excel">Excel</a>
-        <a href="#powerpoint">PowerPoint</a>
         <a href="#websites">Websites</a>
-        <a href="#email">E-Mail</a>
         <a href="#renderings" aria-current="page">Renderings</a>
         <a href="#social-media">Social Media</a>
         <a href="#werbemittel">Werbemittel</a>
+        <a href="#email">E-Mail</a>
+        <a href="#excel">Excel</a>
+        <a href="#powerpoint">PowerPoint</a>
         </nav>
       </div>
     </div>
@@ -1618,13 +1637,13 @@ body.menu-open { overflow: hidden; }
       <div class="more">
         <h4>Weitere Bereiche</h4>
         <nav class="pill-nav" aria-label="Weitere Dienstleistungen">
-        <a href="#excel">Excel</a>
-        <a href="#powerpoint">PowerPoint</a>
         <a href="#websites">Websites</a>
-        <a href="#email">E-Mail</a>
         <a href="#renderings">Renderings</a>
         <a href="#social-media" aria-current="page">Social Media</a>
         <a href="#werbemittel">Werbemittel</a>
+        <a href="#email">E-Mail</a>
+        <a href="#excel">Excel</a>
+        <a href="#powerpoint">PowerPoint</a>
         </nav>
       </div>
     </div>
@@ -1711,13 +1730,13 @@ body.menu-open { overflow: hidden; }
       <div class="more">
         <h4>Weitere Bereiche</h4>
         <nav class="pill-nav" aria-label="Weitere Dienstleistungen">
-        <a href="#excel">Excel</a>
-        <a href="#powerpoint">PowerPoint</a>
         <a href="#websites">Websites</a>
-        <a href="#email">E-Mail</a>
         <a href="#renderings">Renderings</a>
         <a href="#social-media">Social Media</a>
         <a href="#werbemittel" aria-current="page">Werbemittel</a>
+        <a href="#email">E-Mail</a>
+        <a href="#excel">Excel</a>
+        <a href="#powerpoint">PowerPoint</a>
         </nav>
       </div>
     </div>
@@ -1802,6 +1821,7 @@ body.menu-open { overflow: hidden; }
         <p>Ich bin in einem Familienunternehmen aufgewachsen und habe früh mit angepackt. Deshalb weiß ich, wie viel im Hintergrund anfällt, damit ein Betrieb läuft, und wie wenig Zeit dafür oft bleibt.</p>
         <h4 class="about-h">Warum VEDIONA?</h4>
         <p>KI ist aus unserem Alltag nicht mehr wegzudenken. Sie entwickelt sich rasant und steht trotzdem erst am Anfang.</p>
+        <p>Mit VEDIONA möchte ich Unternehmen im Alltag unterstützen und entlasten. Auch die, denen die Zeit fehlt, sich selbst mit KI zu beschäftigen.</p>
         <p>Ich entwickle jedes Ergebnis selbst. Die KI hilft mir, dabei schneller und genauer zu arbeiten.</p>
         <div class="actions"><a class="btn" href="#kontakt">Kontakt aufnehmen</a></div>
     </div>
@@ -2122,6 +2142,23 @@ body.menu-open { overflow: hidden; }
 
   route();
 
+})();
+</script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var start = document.querySelector('[data-page="start"]');
+  if (!start) return;
+  var items = [];
+  start.querySelectorAll('.benefit-list li').forEach(function (el, i) { el.style.setProperty('--d', (i * 0.15) + 's'); items.push(el); });
+  start.querySelectorAll('.quick .eyebrow, .quick .pill-nav, .intro-me h2, .intro-me p, .intro-me .actions').forEach(function (el, i) { el.style.setProperty('--d', ((i % 3) * 0.12) + 's'); items.push(el); });
+  items.forEach(function (el) { el.classList.add('rv'); });
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
