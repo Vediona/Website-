@@ -898,6 +898,15 @@ body.menu-open { overflow: hidden; }
 .pill-nav a { color: var(--s-muted); border: 1px solid var(--s-line); border-radius: 999px; padding: 6px 14px; font-size: .93rem; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .pill-nav a:hover { color: var(--s-ink); border-color: var(--s-accent); }
 .pill-nav a[aria-current="page"] { background: var(--s-accent); border-color: var(--s-accent); color: var(--s-accent-ink); font-weight: 500; }
+/* Hervorgehoben: monatliche Website-Betreuung */
+.care { --s-ink: #120B07; --s-accent: #120B07; background: var(--copper); color: #120B07; border-radius: 16px; padding: 34px 38px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; text-align: left; }
+.care-text { display: grid; gap: 12px; justify-items: start; }
+.care h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 400; }
+.care .eyebrow { font-size: .85rem; }
+.care .checklist { font-weight: 500; font-size: 1.08rem; }
+.care .btn { background: #120B07; border-color: #120B07; color: var(--cream-ink); margin-top: 6px; }
+.quick .care { margin-top: 36px; width: 100%; }
+@media (max-width: 760px) { .care { grid-template-columns: 1fr; padding: 28px 24px; } }
 .intro-me { padding-block: 56px; }
 .intro-me .wrap { display: grid; gap: 12px; justify-items: center; text-align: center; max-width: 640px; }
 .intro-me h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
@@ -1043,6 +1052,20 @@ body.menu-open { overflow: hidden; }
         <a href="#excel">Excel</a>
         <a href="#powerpoint">PowerPoint</a>
       </nav>
+      <!-- ✎ Hervorgehoben: monatliche Betreuung -->
+      <div class="care">
+        <div class="care-text">
+          <span class="eyebrow">Monatliche Betreuung</span>
+          <h3>Ihre Website. Und ich kümmere mich darum.</h3>
+          <p>Ich gestalte Ihre Website und pflege sie jeden Monat persönlich.</p>
+          <a class="btn" href="#websites">Mehr zur Website-Betreuung</a>
+        </div>
+        <ul class="checklist">
+          <li>Aktionen, Angebote und Veranstaltungen einstellen</li>
+          <li>Öffnungszeiten, Preise, Texte und Bilder aktualisieren</li>
+          <li>Ihre Website an Saison und Anlässe anpassen</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -1323,13 +1346,6 @@ body.menu-open { overflow: hidden; }
             <span class="eyebrow tab-name">Websites</span>
             <h3>Ihre Website. Und ich kümmere mich darum.</h3>
             <p>Ich gestalte Ihre Website und pflege sie jeden Monat persönlich. Sie haben eine neue Aktion, andere Öffnungszeiten oder neue Preise? Schreiben Sie mir kurz, ich setze es für Sie um.</p>
-            <h4>Das übernehme ich für Sie</h4>
-            <ul class="checklist">
-              <li>Aktionen, Angebote und Veranstaltungen einstellen</li>
-              <li>Öffnungszeiten, Preise, Texte und Bilder aktualisieren</li>
-              <li>Ihre Website an Saison und Anlässe anpassen</li>
-            </ul>
-            <p>So bleibt Ihre Website aktuell, und Sie haben den Kopf frei für Ihr Unternehmen.</p>
             <p>Am Anfang entwickle ich eigene Entwürfe, stelle sie Ihnen vor und passe sie Schritt für Schritt gemeinsam mit Ihnen an, bis Farben, Aufbau und Inhalte zu Ihnen passen.</p>
           </div>
           <div class="panel-side">
@@ -1340,6 +1356,22 @@ body.menu-open { overflow: hidden; }
               <li>Laufende Pflege und Aktualisierung</li>
             </ul>
             <a class="btn" href="#kontakt">Website-Anfrage stellen</a>
+          </div>
+        </div>
+        <!-- ✎ Hervorgehoben: monatliche Betreuung -->
+        <div class="care">
+          <div class="care-text">
+            <span class="eyebrow">Monatliche Betreuung</span>
+            <h3>Ich pflege Ihre Website jeden Monat.</h3>
+            <p>So bleibt Ihre Website aktuell, und Sie haben den Kopf frei für Ihr Unternehmen.</p>
+          </div>
+          <div class="care-text">
+            <h4>Das übernehme ich für Sie</h4>
+            <ul class="checklist">
+              <li>Aktionen, Angebote und Veranstaltungen einstellen</li>
+              <li>Öffnungszeiten, Preise, Texte und Bilder aktualisieren</li>
+              <li>Ihre Website an Saison und Anlässe anpassen</li>
+            </ul>
           </div>
         </div>
         <!-- ✎ Referenzprojekt: echte Website -->
