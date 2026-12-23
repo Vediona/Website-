@@ -763,7 +763,7 @@ mark.todo { background: var(--todo); color: var(--todo-ink); padding: 0 .3em; bo
 .pp-kpis b { font-size: 4.6cqw; color: var(--c2); line-height: 1.1; }
 .pp-kpis span:last-child b { color: var(--c3); }
 /* ---------- Ablauf ---------- */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: step; }
 .steps li { counter-increment: step; border-left: 1px solid var(--s-line); padding: 2px 22px 6px; display: grid; gap: 8px; align-content: start; }
 .steps li:first-child { border-left: 0; padding-left: 0; }
 .steps li::before { content: counter(step); font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--s-accent); }
@@ -829,7 +829,7 @@ mark.todo { background: var(--todo); color: var(--todo-ink); padding: 0 .3em; bo
   .panel-intro, .contact-grid, .legal-grid { grid-template-columns: 1fr; gap: 28px; }
   .examples.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-  .steps li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .steps li:nth-child(odd) { border-left: 0; padding-left: 0; }
   .benefit-list { grid-template-columns: 1fr; gap: 16px; }
   .benefit-list li { border-left: 0; padding: 0; }
   .nav a.opt { display: none; }
@@ -1067,8 +1067,8 @@ body.menu-open { overflow: hidden; }
       <div class="svc-grid">
         <a class="svc" href="#websites">
           <span class="eyebrow">Websites</span>
-          <h3>Ihre Website, wie Sie sie sich vorstellen</h3>
-          <p>Ich gestalte Websites für Unternehmen und Selbstständige und nehme Ihnen dabei die Arbeit ab. Ich entwickle eigene Entwürfe, stelle sie Ihnen vor und passe sie Schritt für Schritt gemeinsam mit Ihnen an, bis Farben, Aufbau und Inhalte zu Ihnen passen.</p>
+          <h3>Ihre Website. Und ich kümmere mich darum.</h3>
+          <p>Ich gestalte Ihre Website und pflege sie jeden Monat persönlich. Sie haben eine neue Aktion, andere Öffnungszeiten oder neue Preise? Schreiben Sie mir kurz, ich setze es für Sie um.</p>
           <span class="go">Beispiele ansehen →</span>
         </a>
         <a class="svc" href="#renderings">
@@ -1321,8 +1321,16 @@ body.menu-open { overflow: hidden; }
         <div class="panel-intro">
           <div class="panel-text">
             <span class="eyebrow tab-name">Websites</span>
-            <h3>Ihre Website, wie Sie sie sich vorstellen</h3>
-            <p>Ich gestalte Websites für Unternehmen und Selbstständige und nehme Ihnen dabei die Arbeit ab. Ich entwickle eigene Entwürfe, stelle sie Ihnen vor und passe sie Schritt für Schritt gemeinsam mit Ihnen an, bis Farben, Aufbau und Inhalte zu Ihnen passen.</p>
+            <h3>Ihre Website. Und ich kümmere mich darum.</h3>
+            <p>Ich gestalte Ihre Website und pflege sie jeden Monat persönlich. Sie haben eine neue Aktion, andere Öffnungszeiten oder neue Preise? Schreiben Sie mir kurz, ich setze es für Sie um.</p>
+            <h4>Das übernehme ich für Sie</h4>
+            <ul class="checklist">
+              <li>Aktionen, Angebote und Veranstaltungen einstellen</li>
+              <li>Öffnungszeiten, Preise, Texte und Bilder aktualisieren</li>
+              <li>Ihre Website an Saison und Anlässe anpassen</li>
+            </ul>
+            <p>So bleibt Ihre Website aktuell, und Sie haben den Kopf frei für Ihr Unternehmen.</p>
+            <p>Am Anfang entwickle ich eigene Entwürfe, stelle sie Ihnen vor und passe sie Schritt für Schritt gemeinsam mit Ihnen an, bis Farben, Aufbau und Inhalte zu Ihnen passen.</p>
           </div>
           <div class="panel-side">
             <ul class="checklist">
@@ -1807,6 +1815,7 @@ body.menu-open { overflow: hidden; }
         <li><h4>Wir stimmen uns ab</h4><p>Umfang, Zugänge und Preis klären wir vorab: per E-Mail, telefonisch oder in einem kurzen Teams-Call.</p></li>
         <li><h4>Ich setze um</h4><p>Ich arbeite remote und halte Sie auf dem Laufenden.</p></li>
         <li><h4>Sie erhalten das Ergebnis</h4><p>Fertig, geprüft und in dem Format, das Sie brauchen.</p></li>
+        <li><h4>Ich bleibe an Ihrer Seite</h4><p>Ihre Website pflege ich jeden Monat weiter. Auch bei anderen Aufgaben unterstütze ich Sie auf Wunsch regelmäßig.</p></li>
       </ol>
     </div>
   </section>
